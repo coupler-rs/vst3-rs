@@ -48,14 +48,14 @@
 //! Then implement the desired interface traits for the type:
 //!
 //! ```ignore
-//! impl ISomeInterfaceTrait for MyClass {
-//!     unsafe fn some_method(&self) {
+//! impl ISomeInterfaceImpl for MyClass {
+//!     fn some_method(&self) {
 //!         /* ... */
 //!     }
 //! }
 //!
-//! impl IAnotherInterfaceTrait for MyClass {
-//!     unsafe fn another_method(&self) {
+//! impl IAnotherInterfaceImpl for MyClass {
+//!     fn another_method(&self) {
 //!         /* ... */
 //!     }
 //! }
@@ -77,10 +77,10 @@
 //! let my_obj = ComWrapper::new(MyClass);
 //!
 //! let ptr = my_obj.to_com_ptr::<ISomeInterface>().unwrap();
-//! ptr.some_method();
+//! unsafe { ptr.some_method() };
 //!
 //! let ptr = my_obj.to_com_ptr::<IAnotherInterface>().unwrap();
-//! ptr.another_method();
+//! unsafe { ptr.another_method() };
 //! ```
 
 mod class;

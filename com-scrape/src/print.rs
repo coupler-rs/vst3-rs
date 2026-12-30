@@ -306,40 +306,57 @@ impl<'a, W: Write> RustPrinter<'a, W> {
             writeln!(self.sink, "{indent}}}")?;
 
             if record.emit_interface_trait {
-                write!(self.sink, "{indent}pub trait {name}Trait")?;
-                {
-                    let mut bases = &record.bases;
-                    while let Some(base) = bases.first() {
-                        if base.emit_interface_trait {
-                            let base_name = &base.name;
-                            write!(self.sink, ": {base_name}Trait")?;
-                            break;
+                let mut base = record.bases.first();
+                while let Some(b) = base {
+                    if b.emit_interface_trait {
+                        break;
+                    }
+                    base = b.bases.first();
+                }
+
+                // Calls through smart pointers are always unsafe. Only the implementation
+                // trait can have safe methods, including those inherited from a base.
+                let split = base.is_some() || record.virtual_methods.iter().any(|m| m.only_numeric_args);
+                let impl_trait = if split { "Impl" } else { "Trait" };
+                for suffix in ["Trait", "Impl"] {
+                    if suffix == "Impl" && !split {
+                        writeln!(self.sink, "{indent}pub use self::{name}Trait as {name}Impl;")?;
+                        continue;
+                    }
+
+                    write!(self.sink, "{indent}pub trait {name}{suffix}")?;
+                    if let Some(base) = base {
+                        let base_name = &base.name;
+                        write!(self.sink, ": {base_name}{suffix}")?;
+                    }
+                    writeln!(self.sink, " {{")?;
+
+                    for method in &record.virtual_methods {
+                        let method_name = &method.name;
+
+                        let safety = if suffix == "Impl" && method.only_numeric_args {
+                            ""
+                        } else {
+                            "unsafe "
+                        };
+                        writeln!(self.sink, "{indent}    {safety}fn {method_name}(")?;
+                        writeln!(self.sink, "{indent}        &self,")?;
+
+                        self.indent_level += 2;
+                        self.print_args(method)?;
+                        self.indent_level -= 2;
+
+                        write!(self.sink, "{indent}    )")?;
+                        if let Type::Void = method.result_type {
+                        } else {
+                            write!(self.sink, " -> ")?;
+                            self.print_type(&method.result_type)?;
                         }
-                        bases = &base.bases;
+                        writeln!(self.sink, ";")?;
                     }
+
+                    writeln!(self.sink, "{indent}}}")?;
                 }
-                writeln!(self.sink, " {{")?;
-
-                for method in &record.virtual_methods {
-                    let method_name = &method.name;
-
-                    writeln!(self.sink, "{indent}    unsafe fn {method_name}(")?;
-                    writeln!(self.sink, "{indent}        &self,")?;
-
-                    self.indent_level += 2;
-                    self.print_args(method)?;
-                    self.indent_level -= 2;
-
-                    write!(self.sink, "{indent}    )")?;
-                    if let Type::Void = method.result_type {
-                    } else {
-                        write!(self.sink, " -> ")?;
-                        self.print_type(&method.result_type)?;
-                    }
-                    writeln!(self.sink, ";")?;
-                }
-
-                writeln!(self.sink, "{indent}}}")?;
 
                 writeln!(self.sink, "{indent}impl<P> {name}Trait for P")?;
                 writeln!(self.sink, "{indent}where")?;
@@ -392,7 +409,7 @@ impl<'a, W: Write> RustPrinter<'a, W> {
                 writeln!(self.sink, "{indent}impl {name} {{")?;
                 writeln!(self.sink, "{indent}    const fn make_vtbl<C, W, const OFFSET: isize>() -> {name}Vtbl")?;
                 writeln!(self.sink, "{indent}    where")?;
-                writeln!(self.sink, "{indent}        C: {name}Trait + ::com_scrape_types::Class,")?;
+                writeln!(self.sink, "{indent}        C: {name}{impl_trait} + ::com_scrape_types::Class,")?;
                 writeln!(self.sink, "{indent}        W: ::com_scrape_types::Wrapper<C>,")?;
                 writeln!(self.sink, "{indent}    {{")?;
 
@@ -415,7 +432,7 @@ impl<'a, W: Write> RustPrinter<'a, W> {
                     }
                     writeln!(self.sink, "")?;
                     writeln!(self.sink, "{indent}        where")?;
-                    writeln!(self.sink, "{indent}            C: {name}Trait + ::com_scrape_types::Class,")?;
+                    writeln!(self.sink, "{indent}            C: {name}{impl_trait} + ::com_scrape_types::Class,")?;
                     writeln!(self.sink, "{indent}            W: ::com_scrape_types::Wrapper<C>,")?;
                     writeln!(self.sink, "{indent}        {{")?;
                     writeln!(self.sink, "{indent}            let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;")?;
@@ -453,7 +470,7 @@ impl<'a, W: Write> RustPrinter<'a, W> {
                 writeln!(self.sink, "{indent}where")?;
                 writeln!(
                     self.sink,
-                    "{indent}    C: {name}Trait + ::com_scrape_types::Class,"
+                    "{indent}    C: {name}{impl_trait} + ::com_scrape_types::Class,"
                 )?;
                 writeln!(self.sink, "{indent}    W: ::com_scrape_types::Wrapper<C>,")?;
                 writeln!(self.sink, "{indent}{{")?;

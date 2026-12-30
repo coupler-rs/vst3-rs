@@ -109,6 +109,7 @@ pub struct Field {
 #[derive(Clone, Debug)]
 pub struct Method {
     pub name: String,
+    pub only_numeric_args: bool,
     pub arguments: Vec<Argument>,
     pub result_type: Type,
 }
@@ -167,6 +168,31 @@ pub enum Value {
     Float(f64),
     Str(String),
     Other(String),
+}
+
+fn is_numeric(kind: TypeKind) -> bool {
+    use TypeKind::*;
+    matches!(
+        kind,
+        Bool | Char_U
+            | Char_S
+            | Char16
+            | Char32
+            | WChar
+            | UChar
+            | SChar
+            | UShort
+            | Short
+            | UInt
+            | Int
+            | ULong
+            | Long
+            | ULongLong
+            | LongLong
+            | Float
+            | Double
+            | Enum
+    )
 }
 
 struct Parser<'a> {
@@ -430,14 +456,18 @@ impl<'a> Parser<'a> {
                 CursorKind::CxxMethod => {
                     if cursor.is_virtual() {
                         let mut arguments = Vec::new();
+                        let mut only_numeric_args = true;
 
                         for i in 0..cursor.num_arguments().unwrap() {
                             let arg = cursor.argument(i).unwrap();
 
                             let arg_type = arg.type_().unwrap();
 
-                            // Apply array-to-pointer decay for argument types
                             let canonical_type = arg_type.canonical_type();
+                            // A typedef can hide a pointer, so check its underlying type.
+                            only_numeric_args &= is_numeric(canonical_type.kind());
+
+                            // Apply array-to-pointer decay for argument types
                             let type_ = if canonical_type.kind() == TypeKind::ConstantArray {
                                 let is_const = canonical_type.is_const();
                                 let array_type = self.parse_type(arg_type, arg.location())?;
@@ -462,6 +492,7 @@ impl<'a> Parser<'a> {
                         virtual_methods.push(Method {
                             name: cursor.name().to_str().unwrap().to_string(),
                             arguments,
+                            only_numeric_args,
                             result_type,
                         });
                     }
