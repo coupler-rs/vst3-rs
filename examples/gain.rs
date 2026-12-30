@@ -69,27 +69,27 @@ impl GainProcessor {
     }
 }
 
-impl IPluginBaseTrait for GainProcessor {
+impl IPluginBaseImpl for GainProcessor {
     unsafe fn initialize(&self, _context: *mut FUnknown) -> tresult {
         kResultOk
     }
 
-    unsafe fn terminate(&self) -> tresult {
+    fn terminate(&self) -> tresult {
         kResultOk
     }
 }
 
-impl IComponentTrait for GainProcessor {
+impl IComponentImpl for GainProcessor {
     unsafe fn getControllerClassId(&self, class_id: *mut TUID) -> tresult {
         *class_id = GainController::CID;
         kResultOk
     }
 
-    unsafe fn setIoMode(&self, _mode: IoMode) -> tresult {
+    fn setIoMode(&self, _mode: IoMode) -> tresult {
         kResultOk
     }
 
-    unsafe fn getBusCount(&self, mediaType: MediaType, dir: BusDirection) -> i32 {
+    fn getBusCount(&self, mediaType: MediaType, dir: BusDirection) -> i32 {
         match mediaType as BusDirections {
             MediaTypes_::kAudio => match dir as BusDirections {
                 BusDirections_::kInput => 1,
@@ -155,7 +155,7 @@ impl IComponentTrait for GainProcessor {
         kNotImplemented
     }
 
-    unsafe fn activateBus(
+    fn activateBus(
         &self,
         _media_type: MediaType,
         _dir: BusDirection,
@@ -165,7 +165,7 @@ impl IComponentTrait for GainProcessor {
         kResultOk
     }
 
-    unsafe fn setActive(&self, _state: TBool) -> tresult {
+    fn setActive(&self, _state: TBool) -> tresult {
         kResultOk
     }
 
@@ -178,7 +178,7 @@ impl IComponentTrait for GainProcessor {
     }
 }
 
-impl IAudioProcessorTrait for GainProcessor {
+impl IAudioProcessorImpl for GainProcessor {
     unsafe fn setBusArrangements(
         &self,
         inputs: *mut SpeakerArrangement,
@@ -224,7 +224,7 @@ impl IAudioProcessorTrait for GainProcessor {
         }
     }
 
-    unsafe fn canProcessSampleSize(&self, symbolic_sample_size: i32) -> tresult {
+    fn canProcessSampleSize(&self, symbolic_sample_size: i32) -> tresult {
         match symbolic_sample_size as SymbolicSampleSizes {
             SymbolicSampleSizes_::kSample32 => kResultOk as i32,
             SymbolicSampleSizes_::kSample64 => kNotImplemented as i32,
@@ -232,7 +232,7 @@ impl IAudioProcessorTrait for GainProcessor {
         }
     }
 
-    unsafe fn getLatencySamples(&self) -> u32 {
+    fn getLatencySamples(&self) -> u32 {
         0
     }
 
@@ -240,7 +240,7 @@ impl IAudioProcessorTrait for GainProcessor {
         kResultOk
     }
 
-    unsafe fn setProcessing(&self, _state: TBool) -> tresult {
+    fn setProcessing(&self, _state: TBool) -> tresult {
         kResultOk
     }
 
@@ -315,13 +315,13 @@ impl IAudioProcessorTrait for GainProcessor {
         kResultOk
     }
 
-    unsafe fn getTailSamples(&self) -> u32 {
+    fn getTailSamples(&self) -> u32 {
         0
     }
 }
 
-impl IProcessContextRequirementsTrait for GainProcessor {
-    unsafe fn getProcessContextRequirements(&self) -> u32 {
+impl IProcessContextRequirementsImpl for GainProcessor {
+    fn getProcessContextRequirements(&self) -> u32 {
         0
     }
 }
@@ -344,17 +344,17 @@ impl GainController {
     }
 }
 
-impl IPluginBaseTrait for GainController {
+impl IPluginBaseImpl for GainController {
     unsafe fn initialize(&self, _context: *mut FUnknown) -> tresult {
         kResultOk
     }
 
-    unsafe fn terminate(&self) -> tresult {
+    fn terminate(&self) -> tresult {
         kResultOk
     }
 }
 
-impl IEditControllerTrait for GainController {
+impl IEditControllerImpl for GainController {
     unsafe fn setComponentState(&self, _state: *mut IBStream) -> tresult {
         kNotImplemented
     }
@@ -367,7 +367,7 @@ impl IEditControllerTrait for GainController {
         kResultOk
     }
 
-    unsafe fn getParameterCount(&self) -> i32 {
+    fn getParameterCount(&self) -> i32 {
         1
     }
 
@@ -432,28 +432,28 @@ impl IEditControllerTrait for GainController {
         }
     }
 
-    unsafe fn normalizedParamToPlain(&self, id: u32, value_normalized: f64) -> f64 {
+    fn normalizedParamToPlain(&self, id: u32, value_normalized: f64) -> f64 {
         match id {
             0 => value_normalized,
             _ => 0.0,
         }
     }
 
-    unsafe fn plainParamToNormalized(&self, id: u32, plain_value: f64) -> f64 {
+    fn plainParamToNormalized(&self, id: u32, plain_value: f64) -> f64 {
         match id {
             0 => plain_value,
             _ => 0.0,
         }
     }
 
-    unsafe fn getParamNormalized(&self, id: u32) -> f64 {
+    fn getParamNormalized(&self, id: u32) -> f64 {
         match id {
             0 => self.gain.get(),
             _ => 0.0,
         }
     }
 
-    unsafe fn setParamNormalized(&self, id: u32, value: f64) -> tresult {
+    fn setParamNormalized(&self, id: u32, value: f64) -> tresult {
         match id {
             0 => {
                 self.gain.set(value);
@@ -478,7 +478,7 @@ impl Class for Factory {
     type Interfaces = (IPluginFactory,);
 }
 
-impl IPluginFactoryTrait for Factory {
+impl IPluginFactoryImpl for Factory {
     unsafe fn getFactoryInfo(&self, info: *mut PFactoryInfo) -> tresult {
         let info = &mut *info;
 
@@ -490,7 +490,7 @@ impl IPluginFactoryTrait for Factory {
         kResultOk
     }
 
-    unsafe fn countClasses(&self) -> i32 {
+    fn countClasses(&self) -> i32 {
         2
     }
 

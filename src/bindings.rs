@@ -429,6 +429,56 @@ pub mod Steinberg {
             attrID: IAttrID,
         ) -> uint32;
     }
+    pub trait IAttributesImpl {
+        unsafe fn set(
+            &self,
+            attrID: IAttrID,
+            data: *const FVariant,
+        ) -> tresult;
+        unsafe fn queue(
+            &self,
+            listID: IAttrID,
+            data: *const FVariant,
+        ) -> tresult;
+        unsafe fn setBinaryData(
+            &self,
+            attrID: IAttrID,
+            data: *mut ::std::ffi::c_void,
+            bytes: uint32,
+            copyBytes: bool,
+        ) -> tresult;
+        unsafe fn get(
+            &self,
+            attrID: IAttrID,
+            data: *mut FVariant,
+        ) -> tresult;
+        unsafe fn unqueue(
+            &self,
+            listID: IAttrID,
+            data: *mut FVariant,
+        ) -> tresult;
+        unsafe fn getQueueItemCount(
+            &self,
+            attrId: IAttrID,
+        ) -> int32;
+        unsafe fn resetQueue(
+            &self,
+            attrID: IAttrID,
+        ) -> tresult;
+        fn resetAllQueues(
+            &self,
+        ) -> tresult;
+        unsafe fn getBinaryData(
+            &self,
+            attrID: IAttrID,
+            data: *mut ::std::ffi::c_void,
+            bytes: uint32,
+        ) -> tresult;
+        unsafe fn getBinaryDataSize(
+            &self,
+            attrID: IAttrID,
+        ) -> uint32;
+    }
     impl<P> IAttributesTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -564,7 +614,7 @@ pub mod Steinberg {
     impl IAttributes {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IAttributesVtbl
         where
-            C: IAttributesTrait + ::com_scrape_types::Class,
+            C: IAttributesImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn set<C, W, const OFFSET: isize>(
@@ -573,7 +623,7 @@ pub mod Steinberg {
                 data: *const FVariant,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -589,7 +639,7 @@ pub mod Steinberg {
                 data: *const FVariant,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -607,7 +657,7 @@ pub mod Steinberg {
                 copyBytes: bool,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -625,7 +675,7 @@ pub mod Steinberg {
                 data: *mut FVariant,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -641,7 +691,7 @@ pub mod Steinberg {
                 data: *mut FVariant,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -656,7 +706,7 @@ pub mod Steinberg {
                 attrId: IAttrID,
             ) -> int32
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -670,7 +720,7 @@ pub mod Steinberg {
                 attrID: IAttrID,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -683,7 +733,7 @@ pub mod Steinberg {
                 this: *mut IAttributes,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -698,7 +748,7 @@ pub mod Steinberg {
                 bytes: uint32,
             ) -> tresult
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -714,7 +764,7 @@ pub mod Steinberg {
                 attrID: IAttrID,
             ) -> uint32
             where
-                C: IAttributesTrait + ::com_scrape_types::Class,
+                C: IAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -740,7 +790,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IAttributes
     where
-        C: IAttributesTrait + ::com_scrape_types::Class,
+        C: IAttributesImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IAttributes {
@@ -799,6 +849,15 @@ pub mod Steinberg {
             index: int32,
         ) -> IAttrID;
     }
+    pub trait IAttributes2Impl: IAttributesImpl {
+        fn countAttributes(
+            &self,
+        ) -> int32;
+        fn getAttributeID(
+            &self,
+            index: int32,
+        ) -> IAttrID;
+    }
     impl<P> IAttributes2Trait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -829,14 +888,14 @@ pub mod Steinberg {
     impl IAttributes2 {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IAttributes2Vtbl
         where
-            C: IAttributes2Trait + ::com_scrape_types::Class,
+            C: IAttributes2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn countAttributes<C, W, const OFFSET: isize>(
                 this: *mut IAttributes2,
             ) -> int32
             where
-                C: IAttributes2Trait + ::com_scrape_types::Class,
+                C: IAttributes2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -849,7 +908,7 @@ pub mod Steinberg {
                 index: int32,
             ) -> IAttrID
             where
-                C: IAttributes2Trait + ::com_scrape_types::Class,
+                C: IAttributes2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -867,7 +926,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IAttributes2
     where
-        C: IAttributes2Trait + ::com_scrape_types::Class,
+        C: IAttributes2Impl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IAttributes2 {
@@ -960,6 +1019,7 @@ pub mod Steinberg {
                 pos: *mut int64,
             ) -> tresult;
         }
+        pub use self::IBStreamTrait as IBStreamImpl;
         impl<P> IBStreamTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -1171,6 +1231,11 @@ pub mod Steinberg {
             &self,
         ) -> *mut FUnknown;
     }
+    pub trait ICloneableImpl {
+        fn clone(
+            &self,
+        ) -> *mut FUnknown;
+    }
     impl<P> ICloneableTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -1189,14 +1254,14 @@ pub mod Steinberg {
     impl ICloneable {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> ICloneableVtbl
         where
-            C: ICloneableTrait + ::com_scrape_types::Class,
+            C: ICloneableImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn clone<C, W, const OFFSET: isize>(
                 this: *mut ICloneable,
             ) -> *mut FUnknown
             where
-                C: ICloneableTrait + ::com_scrape_types::Class,
+                C: ICloneableImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -1212,7 +1277,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for ICloneable
     where
-        C: ICloneableTrait + ::com_scrape_types::Class,
+        C: ICloneableImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = ICloneable {
@@ -1271,6 +1336,7 @@ pub mod Steinberg {
                 message: int32,
             );
         }
+        pub use self::IDependentTrait as IDependentImpl;
         impl<P> IDependentTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -1402,6 +1468,19 @@ pub mod Steinberg {
             message: *mut IString,
         ) -> tresult;
     }
+    pub trait IErrorContextImpl {
+        fn disableErrorUI(
+            &self,
+            state: bool,
+        );
+        fn errorMessageShown(
+            &self,
+        ) -> tresult;
+        unsafe fn getErrorMessage(
+            &self,
+            message: *mut IString,
+        ) -> tresult;
+    }
     impl<P> IErrorContextTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -1442,7 +1521,7 @@ pub mod Steinberg {
     impl IErrorContext {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IErrorContextVtbl
         where
-            C: IErrorContextTrait + ::com_scrape_types::Class,
+            C: IErrorContextImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn disableErrorUI<C, W, const OFFSET: isize>(
@@ -1450,7 +1529,7 @@ pub mod Steinberg {
                 state: bool,
             )
             where
-                C: IErrorContextTrait + ::com_scrape_types::Class,
+                C: IErrorContextImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -1463,7 +1542,7 @@ pub mod Steinberg {
                 this: *mut IErrorContext,
             ) -> tresult
             where
-                C: IErrorContextTrait + ::com_scrape_types::Class,
+                C: IErrorContextImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -1476,7 +1555,7 @@ pub mod Steinberg {
                 message: *mut IString,
             ) -> tresult
             where
-                C: IErrorContextTrait + ::com_scrape_types::Class,
+                C: IErrorContextImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -1495,7 +1574,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IErrorContext
     where
-        C: IErrorContextTrait + ::com_scrape_types::Class,
+        C: IErrorContextImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IErrorContext {
@@ -1563,6 +1642,7 @@ pub mod Steinberg {
             _0: *mut IAttributes,
         ) -> tresult;
     }
+    pub use self::IPersistentTrait as IPersistentImpl;
     impl<P> IPersistentTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -1714,6 +1794,7 @@ pub mod Steinberg {
             newSize: *mut ViewRect,
         ) -> tresult;
     }
+    pub use self::IPlugFrameTrait as IPlugFrameImpl;
     impl<P> IPlugFrameTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -1909,6 +1990,59 @@ pub mod Steinberg {
             rect: *mut ViewRect,
         ) -> tresult;
     }
+    pub trait IPlugViewImpl {
+        unsafe fn isPlatformTypeSupported(
+            &self,
+            r#type: FIDString,
+        ) -> tresult;
+        unsafe fn attached(
+            &self,
+            parent: *mut ::std::ffi::c_void,
+            r#type: FIDString,
+        ) -> tresult;
+        fn removed(
+            &self,
+        ) -> tresult;
+        fn onWheel(
+            &self,
+            distance: f32,
+        ) -> tresult;
+        fn onKeyDown(
+            &self,
+            key: char16,
+            keyCode: int16,
+            modifiers: int16,
+        ) -> tresult;
+        fn onKeyUp(
+            &self,
+            key: char16,
+            keyCode: int16,
+            modifiers: int16,
+        ) -> tresult;
+        unsafe fn getSize(
+            &self,
+            size: *mut ViewRect,
+        ) -> tresult;
+        unsafe fn onSize(
+            &self,
+            newSize: *mut ViewRect,
+        ) -> tresult;
+        fn onFocus(
+            &self,
+            state: TBool,
+        ) -> tresult;
+        unsafe fn setFrame(
+            &self,
+            frame: *mut IPlugFrame,
+        ) -> tresult;
+        fn canResize(
+            &self,
+        ) -> tresult;
+        unsafe fn checkSizeConstraint(
+            &self,
+            rect: *mut ViewRect,
+        ) -> tresult;
+    }
     impl<P> IPlugViewTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2056,7 +2190,7 @@ pub mod Steinberg {
     impl IPlugView {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IPlugViewVtbl
         where
-            C: IPlugViewTrait + ::com_scrape_types::Class,
+            C: IPlugViewImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn isPlatformTypeSupported<C, W, const OFFSET: isize>(
@@ -2064,7 +2198,7 @@ pub mod Steinberg {
                 r#type: FIDString,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2079,7 +2213,7 @@ pub mod Steinberg {
                 r#type: FIDString,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2093,7 +2227,7 @@ pub mod Steinberg {
                 this: *mut IPlugView,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2106,7 +2240,7 @@ pub mod Steinberg {
                 distance: f32,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2122,7 +2256,7 @@ pub mod Steinberg {
                 modifiers: int16,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2140,7 +2274,7 @@ pub mod Steinberg {
                 modifiers: int16,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2156,7 +2290,7 @@ pub mod Steinberg {
                 size: *mut ViewRect,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2170,7 +2304,7 @@ pub mod Steinberg {
                 newSize: *mut ViewRect,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2184,7 +2318,7 @@ pub mod Steinberg {
                 state: TBool,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2198,7 +2332,7 @@ pub mod Steinberg {
                 frame: *mut IPlugFrame,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2211,7 +2345,7 @@ pub mod Steinberg {
                 this: *mut IPlugView,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2224,7 +2358,7 @@ pub mod Steinberg {
                 rect: *mut ViewRect,
             ) -> tresult
             where
-                C: IPlugViewTrait + ::com_scrape_types::Class,
+                C: IPlugViewImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2252,7 +2386,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPlugView
     where
-        C: IPlugViewTrait + ::com_scrape_types::Class,
+        C: IPlugViewImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IPlugView {
@@ -2309,6 +2443,12 @@ pub mod Steinberg {
                 factor: ScaleFactor,
             ) -> tresult;
         }
+        pub trait IPlugViewContentScaleSupportImpl {
+            fn setContentScaleFactor(
+                &self,
+                factor: ScaleFactor,
+            ) -> tresult;
+        }
         impl<P> IPlugViewContentScaleSupportTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -2329,7 +2469,7 @@ pub mod Steinberg {
         impl IPlugViewContentScaleSupport {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IPlugViewContentScaleSupportVtbl
             where
-                C: IPlugViewContentScaleSupportTrait + ::com_scrape_types::Class,
+                C: IPlugViewContentScaleSupportImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setContentScaleFactor<C, W, const OFFSET: isize>(
@@ -2337,7 +2477,7 @@ pub mod Steinberg {
                     factor: ScaleFactor,
                 ) -> tresult
                 where
-                    C: IPlugViewContentScaleSupportTrait + ::com_scrape_types::Class,
+                    C: IPlugViewContentScaleSupportImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2354,7 +2494,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPlugViewContentScaleSupport
         where
-            C: IPlugViewContentScaleSupportTrait + ::com_scrape_types::Class,
+            C: IPlugViewContentScaleSupportImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IPlugViewContentScaleSupport {
@@ -2419,6 +2559,15 @@ pub mod Steinberg {
             &self,
         ) -> tresult;
     }
+    pub trait IPluginBaseImpl {
+        unsafe fn initialize(
+            &self,
+            context: *mut FUnknown,
+        ) -> tresult;
+        fn terminate(
+            &self,
+        ) -> tresult;
+    }
     impl<P> IPluginBaseTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2448,7 +2597,7 @@ pub mod Steinberg {
     impl IPluginBase {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IPluginBaseVtbl
         where
-            C: IPluginBaseTrait + ::com_scrape_types::Class,
+            C: IPluginBaseImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn initialize<C, W, const OFFSET: isize>(
@@ -2456,7 +2605,7 @@ pub mod Steinberg {
                 context: *mut FUnknown,
             ) -> tresult
             where
-                C: IPluginBaseTrait + ::com_scrape_types::Class,
+                C: IPluginBaseImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2469,7 +2618,7 @@ pub mod Steinberg {
                 this: *mut IPluginBase,
             ) -> tresult
             where
-                C: IPluginBaseTrait + ::com_scrape_types::Class,
+                C: IPluginBaseImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2486,7 +2635,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPluginBase
     where
-        C: IPluginBaseTrait + ::com_scrape_types::Class,
+        C: IPluginBaseImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IPluginBase {
@@ -2538,6 +2687,7 @@ pub mod Steinberg {
             stream: *mut IBStream,
         ) -> tresult;
     }
+    pub use self::IPluginCompatibilityTrait as IPluginCompatibilityImpl;
     impl<P> IPluginCompatibilityTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2663,6 +2813,26 @@ pub mod Steinberg {
             obj: *mut *mut ::std::ffi::c_void,
         ) -> tresult;
     }
+    pub trait IPluginFactoryImpl {
+        unsafe fn getFactoryInfo(
+            &self,
+            info: *mut PFactoryInfo,
+        ) -> tresult;
+        fn countClasses(
+            &self,
+        ) -> int32;
+        unsafe fn getClassInfo(
+            &self,
+            index: int32,
+            info: *mut PClassInfo,
+        ) -> tresult;
+        unsafe fn createInstance(
+            &self,
+            cid: FIDString,
+            _iid: FIDString,
+            obj: *mut *mut ::std::ffi::c_void,
+        ) -> tresult;
+    }
     impl<P> IPluginFactoryTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2720,7 +2890,7 @@ pub mod Steinberg {
     impl IPluginFactory {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IPluginFactoryVtbl
         where
-            C: IPluginFactoryTrait + ::com_scrape_types::Class,
+            C: IPluginFactoryImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn getFactoryInfo<C, W, const OFFSET: isize>(
@@ -2728,7 +2898,7 @@ pub mod Steinberg {
                 info: *mut PFactoryInfo,
             ) -> tresult
             where
-                C: IPluginFactoryTrait + ::com_scrape_types::Class,
+                C: IPluginFactoryImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2741,7 +2911,7 @@ pub mod Steinberg {
                 this: *mut IPluginFactory,
             ) -> int32
             where
-                C: IPluginFactoryTrait + ::com_scrape_types::Class,
+                C: IPluginFactoryImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2755,7 +2925,7 @@ pub mod Steinberg {
                 info: *mut PClassInfo,
             ) -> tresult
             where
-                C: IPluginFactoryTrait + ::com_scrape_types::Class,
+                C: IPluginFactoryImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2772,7 +2942,7 @@ pub mod Steinberg {
                 obj: *mut *mut ::std::ffi::c_void,
             ) -> tresult
             where
-                C: IPluginFactoryTrait + ::com_scrape_types::Class,
+                C: IPluginFactoryImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2794,7 +2964,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPluginFactory
     where
-        C: IPluginFactoryTrait + ::com_scrape_types::Class,
+        C: IPluginFactoryImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IPluginFactory {
@@ -2849,6 +3019,13 @@ pub mod Steinberg {
             info: *mut PClassInfo2,
         ) -> tresult;
     }
+    pub trait IPluginFactory2Impl: IPluginFactoryImpl {
+        unsafe fn getClassInfo2(
+            &self,
+            index: int32,
+            info: *mut PClassInfo2,
+        ) -> tresult;
+    }
     impl<P> IPluginFactory2Trait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2872,7 +3049,7 @@ pub mod Steinberg {
     impl IPluginFactory2 {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IPluginFactory2Vtbl
         where
-            C: IPluginFactory2Trait + ::com_scrape_types::Class,
+            C: IPluginFactory2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn getClassInfo2<C, W, const OFFSET: isize>(
@@ -2881,7 +3058,7 @@ pub mod Steinberg {
                 info: *mut PClassInfo2,
             ) -> tresult
             where
-                C: IPluginFactory2Trait + ::com_scrape_types::Class,
+                C: IPluginFactory2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -2899,7 +3076,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPluginFactory2
     where
-        C: IPluginFactory2Trait + ::com_scrape_types::Class,
+        C: IPluginFactory2Impl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IPluginFactory2 {
@@ -2963,6 +3140,17 @@ pub mod Steinberg {
             context: *mut FUnknown,
         ) -> tresult;
     }
+    pub trait IPluginFactory3Impl: IPluginFactory2Impl {
+        unsafe fn getClassInfoUnicode(
+            &self,
+            index: int32,
+            info: *mut PClassInfoW,
+        ) -> tresult;
+        unsafe fn setHostContext(
+            &self,
+            context: *mut FUnknown,
+        ) -> tresult;
+    }
     impl<P> IPluginFactory3Trait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -2998,7 +3186,7 @@ pub mod Steinberg {
     impl IPluginFactory3 {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IPluginFactory3Vtbl
         where
-            C: IPluginFactory3Trait + ::com_scrape_types::Class,
+            C: IPluginFactory3Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn getClassInfoUnicode<C, W, const OFFSET: isize>(
@@ -3007,7 +3195,7 @@ pub mod Steinberg {
                 info: *mut PClassInfoW,
             ) -> tresult
             where
-                C: IPluginFactory3Trait + ::com_scrape_types::Class,
+                C: IPluginFactory3Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3022,7 +3210,7 @@ pub mod Steinberg {
                 context: *mut FUnknown,
             ) -> tresult
             where
-                C: IPluginFactory3Trait + ::com_scrape_types::Class,
+                C: IPluginFactory3Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3040,7 +3228,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IPluginFactory3
     where
-        C: IPluginFactory3Trait + ::com_scrape_types::Class,
+        C: IPluginFactory3Impl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IPluginFactory3 {
@@ -3100,6 +3288,16 @@ pub mod Steinberg {
             size: int64,
         ) -> tresult;
     }
+    pub trait ISizeableStreamImpl {
+        unsafe fn getStreamSize(
+            &self,
+            size: *mut int64,
+        ) -> tresult;
+        fn setStreamSize(
+            &self,
+            size: int64,
+        ) -> tresult;
+    }
     impl<P> ISizeableStreamTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -3131,7 +3329,7 @@ pub mod Steinberg {
     impl ISizeableStream {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> ISizeableStreamVtbl
         where
-            C: ISizeableStreamTrait + ::com_scrape_types::Class,
+            C: ISizeableStreamImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn getStreamSize<C, W, const OFFSET: isize>(
@@ -3139,7 +3337,7 @@ pub mod Steinberg {
                 size: *mut int64,
             ) -> tresult
             where
-                C: ISizeableStreamTrait + ::com_scrape_types::Class,
+                C: ISizeableStreamImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3153,7 +3351,7 @@ pub mod Steinberg {
                 size: int64,
             ) -> tresult
             where
-                C: ISizeableStreamTrait + ::com_scrape_types::Class,
+                C: ISizeableStreamImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3171,7 +3369,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for ISizeableStream
     where
-        C: ISizeableStreamTrait + ::com_scrape_types::Class,
+        C: ISizeableStreamImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = ISizeableStream {
@@ -3259,6 +3457,30 @@ pub mod Steinberg {
             &self,
         ) -> bool;
     }
+    pub trait IStringImpl {
+        unsafe fn setText8(
+            &self,
+            text: *const char8,
+        );
+        unsafe fn setText16(
+            &self,
+            text: *const char16,
+        );
+        fn getText8(
+            &self,
+        ) -> *const char8;
+        fn getText16(
+            &self,
+        ) -> *const char16;
+        unsafe fn take(
+            &self,
+            s: *mut ::std::ffi::c_void,
+            isWide: bool,
+        );
+        fn isWideString(
+            &self,
+        ) -> bool;
+    }
     impl<P> IStringTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -3330,7 +3552,7 @@ pub mod Steinberg {
     impl IString {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IStringVtbl
         where
-            C: IStringTrait + ::com_scrape_types::Class,
+            C: IStringImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn setText8<C, W, const OFFSET: isize>(
@@ -3338,7 +3560,7 @@ pub mod Steinberg {
                 text: *const char8,
             )
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3352,7 +3574,7 @@ pub mod Steinberg {
                 text: *const char16,
             )
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3365,7 +3587,7 @@ pub mod Steinberg {
                 this: *mut IString,
             ) -> *const char8
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3377,7 +3599,7 @@ pub mod Steinberg {
                 this: *mut IString,
             ) -> *const char16
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3391,7 +3613,7 @@ pub mod Steinberg {
                 isWide: bool,
             )
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3405,7 +3627,7 @@ pub mod Steinberg {
                 this: *mut IString,
             ) -> bool
             where
-                C: IStringTrait + ::com_scrape_types::Class,
+                C: IStringImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -3426,7 +3648,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IString
     where
-        C: IStringTrait + ::com_scrape_types::Class,
+        C: IStringImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IString {
@@ -3478,6 +3700,7 @@ pub mod Steinberg {
             text: *const char8,
         );
     }
+    pub use self::IStringResultTrait as IStringResultImpl;
     impl<P> IStringResultTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -3607,6 +3830,7 @@ pub mod Steinberg {
             message: int32,
         ) -> tresult;
     }
+    pub use self::IUpdateHandlerTrait as IUpdateHandlerImpl;
     impl<P> IUpdateHandlerTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -3816,6 +4040,7 @@ pub mod Steinberg {
             display: *mut wl_display,
         ) -> *mut xdg_toplevel;
     }
+    pub use self::IWaylandFrameTrait as IWaylandFrameImpl;
     impl<P> IWaylandFrameTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -3975,6 +4200,15 @@ pub mod Steinberg {
             display: *mut wl_display,
         ) -> tresult;
     }
+    pub trait IWaylandHostImpl {
+        fn openWaylandConnection(
+            &self,
+        ) -> *mut wl_display;
+        unsafe fn closeWaylandConnection(
+            &self,
+            display: *mut wl_display,
+        ) -> tresult;
+    }
     impl<P> IWaylandHostTrait for P
     where
         P: ::com_scrape_types::SmartPtr,
@@ -4004,14 +4238,14 @@ pub mod Steinberg {
     impl IWaylandHost {
         const fn make_vtbl<C, W, const OFFSET: isize>() -> IWaylandHostVtbl
         where
-            C: IWaylandHostTrait + ::com_scrape_types::Class,
+            C: IWaylandHostImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             unsafe extern "system" fn openWaylandConnection<C, W, const OFFSET: isize>(
                 this: *mut IWaylandHost,
             ) -> *mut wl_display
             where
-                C: IWaylandHostTrait + ::com_scrape_types::Class,
+                C: IWaylandHostImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -4024,7 +4258,7 @@ pub mod Steinberg {
                 display: *mut wl_display,
             ) -> tresult
             where
-                C: IWaylandHostTrait + ::com_scrape_types::Class,
+                C: IWaylandHostImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -4042,7 +4276,7 @@ pub mod Steinberg {
     }
     unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IWaylandHost
     where
-        C: IWaylandHostTrait + ::com_scrape_types::Class,
+        C: IWaylandHostImpl + ::com_scrape_types::Class,
         W: ::com_scrape_types::Wrapper<C>,
     {
         const OBJ: Self = IWaylandHost {
@@ -4293,6 +4527,12 @@ pub mod Steinberg {
                 fd: FileDescriptor,
             );
         }
+        pub trait IEventHandlerImpl {
+            fn onFDIsSet(
+                &self,
+                fd: FileDescriptor,
+            );
+        }
         impl<P> IEventHandlerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -4313,7 +4553,7 @@ pub mod Steinberg {
         impl IEventHandler {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IEventHandlerVtbl
             where
-                C: IEventHandlerTrait + ::com_scrape_types::Class,
+                C: IEventHandlerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn onFDIsSet<C, W, const OFFSET: isize>(
@@ -4321,7 +4561,7 @@ pub mod Steinberg {
                     fd: FileDescriptor,
                 )
                 where
-                    C: IEventHandlerTrait + ::com_scrape_types::Class,
+                    C: IEventHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -4338,7 +4578,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IEventHandler
         where
-            C: IEventHandlerTrait + ::com_scrape_types::Class,
+            C: IEventHandlerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IEventHandler {
@@ -4418,6 +4658,7 @@ pub mod Steinberg {
                 handler: *mut ITimerHandler,
             ) -> tresult;
         }
+        pub use self::IRunLoopTrait as IRunLoopImpl;
         impl<P> IRunLoopTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -4599,6 +4840,11 @@ pub mod Steinberg {
                 &self,
             );
         }
+        pub trait ITimerHandlerImpl {
+            fn onTimer(
+                &self,
+            );
+        }
         impl<P> ITimerHandlerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -4617,14 +4863,14 @@ pub mod Steinberg {
         impl ITimerHandler {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> ITimerHandlerVtbl
             where
-                C: ITimerHandlerTrait + ::com_scrape_types::Class,
+                C: ITimerHandlerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn onTimer<C, W, const OFFSET: isize>(
                     this: *mut ITimerHandler,
                 )
                 where
-                    C: ITimerHandlerTrait + ::com_scrape_types::Class,
+                    C: ITimerHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -4640,7 +4886,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for ITimerHandler
         where
-            C: ITimerHandlerTrait + ::com_scrape_types::Class,
+            C: ITimerHandlerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = ITimerHandler {
@@ -5227,6 +5473,7 @@ pub mod Steinberg {
                     sizeInBytes: *mut uint32,
                 ) -> tresult;
             }
+            pub use self::IAttributeListTrait as IAttributeListImpl;
             impl<P> IAttributeListTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
@@ -5561,6 +5808,14 @@ pub mod Steinberg {
                 latencyInSamples: uint32,
             ) -> tresult;
         }
+        pub trait IAudioPresentationLatencyImpl {
+            fn setAudioPresentationLatencySamples(
+                &self,
+                dir: BusDirection,
+                busIndex: int32,
+                latencyInSamples: uint32,
+            ) -> tresult;
+        }
         impl<P> IAudioPresentationLatencyTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -5585,7 +5840,7 @@ pub mod Steinberg {
         impl IAudioPresentationLatency {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IAudioPresentationLatencyVtbl
             where
-                C: IAudioPresentationLatencyTrait + ::com_scrape_types::Class,
+                C: IAudioPresentationLatencyImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setAudioPresentationLatencySamples<C, W, const OFFSET: isize>(
@@ -5595,7 +5850,7 @@ pub mod Steinberg {
                     latencyInSamples: uint32,
                 ) -> tresult
                 where
-                    C: IAudioPresentationLatencyTrait + ::com_scrape_types::Class,
+                    C: IAudioPresentationLatencyImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5614,7 +5869,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IAudioPresentationLatency
         where
-            C: IAudioPresentationLatencyTrait + ::com_scrape_types::Class,
+            C: IAudioPresentationLatencyImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IAudioPresentationLatency {
@@ -5728,6 +5983,43 @@ pub mod Steinberg {
                 &self,
             ) -> uint32;
         }
+        pub trait IAudioProcessorImpl {
+            unsafe fn setBusArrangements(
+                &self,
+                inputs: *mut SpeakerArrangement,
+                numIns: int32,
+                outputs: *mut SpeakerArrangement,
+                numOuts: int32,
+            ) -> tresult;
+            unsafe fn getBusArrangement(
+                &self,
+                dir: BusDirection,
+                index: int32,
+                arr: *mut SpeakerArrangement,
+            ) -> tresult;
+            fn canProcessSampleSize(
+                &self,
+                symbolicSampleSize: int32,
+            ) -> tresult;
+            fn getLatencySamples(
+                &self,
+            ) -> uint32;
+            unsafe fn setupProcessing(
+                &self,
+                setup: *mut ProcessSetup,
+            ) -> tresult;
+            fn setProcessing(
+                &self,
+                state: TBool,
+            ) -> tresult;
+            unsafe fn process(
+                &self,
+                data: *mut ProcessData,
+            ) -> tresult;
+            fn getTailSamples(
+                &self,
+            ) -> uint32;
+        }
         impl<P> IAudioProcessorTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -5831,7 +6123,7 @@ pub mod Steinberg {
         impl IAudioProcessor {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IAudioProcessorVtbl
             where
-                C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                C: IAudioProcessorImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setBusArrangements<C, W, const OFFSET: isize>(
@@ -5842,7 +6134,7 @@ pub mod Steinberg {
                     numOuts: int32,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5861,7 +6153,7 @@ pub mod Steinberg {
                     arr: *mut SpeakerArrangement,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5877,7 +6169,7 @@ pub mod Steinberg {
                     symbolicSampleSize: int32,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5890,7 +6182,7 @@ pub mod Steinberg {
                     this: *mut IAudioProcessor,
                 ) -> uint32
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5903,7 +6195,7 @@ pub mod Steinberg {
                     setup: *mut ProcessSetup,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5917,7 +6209,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5931,7 +6223,7 @@ pub mod Steinberg {
                     data: *mut ProcessData,
                 ) -> tresult
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5944,7 +6236,7 @@ pub mod Steinberg {
                     this: *mut IAudioProcessor,
                 ) -> uint32
                 where
-                    C: IAudioProcessorTrait + ::com_scrape_types::Class,
+                    C: IAudioProcessorImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -5967,7 +6259,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IAudioProcessor
         where
-            C: IAudioProcessorTrait + ::com_scrape_types::Class,
+            C: IAudioProcessorImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IAudioProcessor {
@@ -6024,6 +6316,12 @@ pub mod Steinberg {
                     state: int32,
                 ) -> tresult;
             }
+            pub trait IAutomationStateImpl {
+                fn setAutomationState(
+                    &self,
+                    state: int32,
+                ) -> tresult;
+            }
             impl<P> IAutomationStateTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
@@ -6044,7 +6342,7 @@ pub mod Steinberg {
             impl IAutomationState {
                 const fn make_vtbl<C, W, const OFFSET: isize>() -> IAutomationStateVtbl
                 where
-                    C: IAutomationStateTrait + ::com_scrape_types::Class,
+                    C: IAutomationStateImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     unsafe extern "system" fn setAutomationState<C, W, const OFFSET: isize>(
@@ -6052,7 +6350,7 @@ pub mod Steinberg {
                         state: int32,
                     ) -> tresult
                     where
-                        C: IAutomationStateTrait + ::com_scrape_types::Class,
+                        C: IAutomationStateImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6069,7 +6367,7 @@ pub mod Steinberg {
             }
             unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IAutomationState
             where
-                C: IAutomationStateTrait + ::com_scrape_types::Class,
+                C: IAutomationStateImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 const OBJ: Self = IAutomationState {
@@ -6217,6 +6515,52 @@ pub mod Steinberg {
                 state: *mut IBStream,
             ) -> tresult;
         }
+        pub trait IComponentImpl: IPluginBaseImpl {
+            unsafe fn getControllerClassId(
+                &self,
+                classId: *mut TUID,
+            ) -> tresult;
+            fn setIoMode(
+                &self,
+                mode: IoMode,
+            ) -> tresult;
+            fn getBusCount(
+                &self,
+                r#type: MediaType,
+                dir: BusDirection,
+            ) -> int32;
+            unsafe fn getBusInfo(
+                &self,
+                r#type: MediaType,
+                dir: BusDirection,
+                index: int32,
+                bus: *mut BusInfo,
+            ) -> tresult;
+            unsafe fn getRoutingInfo(
+                &self,
+                inInfo: *mut RoutingInfo,
+                outInfo: *mut RoutingInfo,
+            ) -> tresult;
+            fn activateBus(
+                &self,
+                r#type: MediaType,
+                dir: BusDirection,
+                index: int32,
+                state: TBool,
+            ) -> tresult;
+            fn setActive(
+                &self,
+                state: TBool,
+            ) -> tresult;
+            unsafe fn setState(
+                &self,
+                state: *mut IBStream,
+            ) -> tresult;
+            unsafe fn getState(
+                &self,
+                state: *mut IBStream,
+            ) -> tresult;
+        }
         impl<P> IComponentTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -6342,7 +6686,7 @@ pub mod Steinberg {
         impl IComponent {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IComponentVtbl
             where
-                C: IComponentTrait + ::com_scrape_types::Class,
+                C: IComponentImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getControllerClassId<C, W, const OFFSET: isize>(
@@ -6350,7 +6694,7 @@ pub mod Steinberg {
                     classId: *mut TUID,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6364,7 +6708,7 @@ pub mod Steinberg {
                     mode: IoMode,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6379,7 +6723,7 @@ pub mod Steinberg {
                     dir: BusDirection,
                 ) -> int32
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6397,7 +6741,7 @@ pub mod Steinberg {
                     bus: *mut BusInfo,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6415,7 +6759,7 @@ pub mod Steinberg {
                     outInfo: *mut RoutingInfo,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6433,7 +6777,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6450,7 +6794,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6464,7 +6808,7 @@ pub mod Steinberg {
                     state: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6478,7 +6822,7 @@ pub mod Steinberg {
                     state: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IComponentTrait + ::com_scrape_types::Class,
+                    C: IComponentImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6503,7 +6847,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IComponent
         where
-            C: IComponentTrait + ::com_scrape_types::Class,
+            C: IComponentImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IComponent {
@@ -6581,6 +6925,25 @@ pub mod Steinberg {
                 flags: int32,
             ) -> tresult;
         }
+        pub trait IComponentHandlerImpl {
+            fn beginEdit(
+                &self,
+                id: ParamID,
+            ) -> tresult;
+            fn performEdit(
+                &self,
+                id: ParamID,
+                valueNormalized: ParamValue,
+            ) -> tresult;
+            fn endEdit(
+                &self,
+                id: ParamID,
+            ) -> tresult;
+            fn restartComponent(
+                &self,
+                flags: int32,
+            ) -> tresult;
+        }
         impl<P> IComponentHandlerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -6636,7 +6999,7 @@ pub mod Steinberg {
         impl IComponentHandler {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IComponentHandlerVtbl
             where
-                C: IComponentHandlerTrait + ::com_scrape_types::Class,
+                C: IComponentHandlerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn beginEdit<C, W, const OFFSET: isize>(
@@ -6644,7 +7007,7 @@ pub mod Steinberg {
                     id: ParamID,
                 ) -> tresult
                 where
-                    C: IComponentHandlerTrait + ::com_scrape_types::Class,
+                    C: IComponentHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6659,7 +7022,7 @@ pub mod Steinberg {
                     valueNormalized: ParamValue,
                 ) -> tresult
                 where
-                    C: IComponentHandlerTrait + ::com_scrape_types::Class,
+                    C: IComponentHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6674,7 +7037,7 @@ pub mod Steinberg {
                     id: ParamID,
                 ) -> tresult
                 where
-                    C: IComponentHandlerTrait + ::com_scrape_types::Class,
+                    C: IComponentHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6688,7 +7051,7 @@ pub mod Steinberg {
                     flags: int32,
                 ) -> tresult
                 where
-                    C: IComponentHandlerTrait + ::com_scrape_types::Class,
+                    C: IComponentHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6708,7 +7071,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IComponentHandler
         where
-            C: IComponentHandlerTrait + ::com_scrape_types::Class,
+            C: IComponentHandlerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IComponentHandler {
@@ -6780,6 +7143,22 @@ pub mod Steinberg {
                 &self,
             ) -> tresult;
         }
+        pub trait IComponentHandler2Impl {
+            fn setDirty(
+                &self,
+                state: TBool,
+            ) -> tresult;
+            unsafe fn requestOpenEditor(
+                &self,
+                name: FIDString,
+            ) -> tresult;
+            fn startGroupEdit(
+                &self,
+            ) -> tresult;
+            fn finishGroupEdit(
+                &self,
+            ) -> tresult;
+        }
         impl<P> IComponentHandler2Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -6829,7 +7208,7 @@ pub mod Steinberg {
         impl IComponentHandler2 {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IComponentHandler2Vtbl
             where
-                C: IComponentHandler2Trait + ::com_scrape_types::Class,
+                C: IComponentHandler2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setDirty<C, W, const OFFSET: isize>(
@@ -6837,7 +7216,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IComponentHandler2Trait + ::com_scrape_types::Class,
+                    C: IComponentHandler2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6851,7 +7230,7 @@ pub mod Steinberg {
                     name: FIDString,
                 ) -> tresult
                 where
-                    C: IComponentHandler2Trait + ::com_scrape_types::Class,
+                    C: IComponentHandler2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6864,7 +7243,7 @@ pub mod Steinberg {
                     this: *mut IComponentHandler2,
                 ) -> tresult
                 where
-                    C: IComponentHandler2Trait + ::com_scrape_types::Class,
+                    C: IComponentHandler2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6876,7 +7255,7 @@ pub mod Steinberg {
                     this: *mut IComponentHandler2,
                 ) -> tresult
                 where
-                    C: IComponentHandler2Trait + ::com_scrape_types::Class,
+                    C: IComponentHandler2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -6895,7 +7274,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IComponentHandler2
         where
-            C: IComponentHandler2Trait + ::com_scrape_types::Class,
+            C: IComponentHandler2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IComponentHandler2 {
@@ -6949,6 +7328,7 @@ pub mod Steinberg {
                 paramID: *const ParamID,
             ) -> *mut IContextMenu;
         }
+        pub use self::IComponentHandler3Trait as IComponentHandler3Impl;
         impl<P> IComponentHandler3Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7056,6 +7436,15 @@ pub mod Steinberg {
                 state: TBool,
             ) -> tresult;
         }
+        pub trait IComponentHandlerBusActivationImpl {
+            fn requestBusActivation(
+                &self,
+                r#type: MediaType,
+                dir: BusDirection,
+                index: int32,
+                state: TBool,
+            ) -> tresult;
+        }
         impl<P> IComponentHandlerBusActivationTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7082,7 +7471,7 @@ pub mod Steinberg {
         impl IComponentHandlerBusActivation {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IComponentHandlerBusActivationVtbl
             where
-                C: IComponentHandlerBusActivationTrait + ::com_scrape_types::Class,
+                C: IComponentHandlerBusActivationImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn requestBusActivation<C, W, const OFFSET: isize>(
@@ -7093,7 +7482,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IComponentHandlerBusActivationTrait + ::com_scrape_types::Class,
+                    C: IComponentHandlerBusActivationImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7113,7 +7502,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IComponentHandlerBusActivation
         where
-            C: IComponentHandlerBusActivationTrait + ::com_scrape_types::Class,
+            C: IComponentHandlerBusActivationImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IComponentHandlerBusActivation {
@@ -7165,6 +7554,7 @@ pub mod Steinberg {
                 systemTime: *mut int64,
             ) -> tresult;
         }
+        pub use self::IComponentHandlerSystemTimeTrait as IComponentHandlerSystemTimeImpl;
         impl<P> IComponentHandlerSystemTimeTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7278,6 +7668,7 @@ pub mod Steinberg {
                 message: *mut IMessage,
             ) -> tresult;
         }
+        pub use self::IConnectionPointTrait as IConnectionPointImpl;
         impl<P> IConnectionPointTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7472,6 +7863,32 @@ pub mod Steinberg {
                     y: UCoord,
                 ) -> tresult;
             }
+            pub trait IContextMenuImpl {
+                fn getItemCount(
+                    &self,
+                ) -> int32;
+                unsafe fn getItem(
+                    &self,
+                    index: int32,
+                    item: *mut Item,
+                    target: *mut *mut IContextMenuTarget,
+                ) -> tresult;
+                unsafe fn addItem(
+                    &self,
+                    item: *const Item,
+                    target: *mut IContextMenuTarget,
+                ) -> tresult;
+                unsafe fn removeItem(
+                    &self,
+                    item: *const Item,
+                    target: *mut IContextMenuTarget,
+                ) -> tresult;
+                fn popup(
+                    &self,
+                    x: UCoord,
+                    y: UCoord,
+                ) -> tresult;
+            }
             impl<P> IContextMenuTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
@@ -7544,14 +7961,14 @@ pub mod Steinberg {
             impl IContextMenu {
                 const fn make_vtbl<C, W, const OFFSET: isize>() -> IContextMenuVtbl
                 where
-                    C: IContextMenuTrait + ::com_scrape_types::Class,
+                    C: IContextMenuImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     unsafe extern "system" fn getItemCount<C, W, const OFFSET: isize>(
                         this: *mut IContextMenu,
                     ) -> int32
                     where
-                        C: IContextMenuTrait + ::com_scrape_types::Class,
+                        C: IContextMenuImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7566,7 +7983,7 @@ pub mod Steinberg {
                         target: *mut *mut IContextMenuTarget,
                     ) -> tresult
                     where
-                        C: IContextMenuTrait + ::com_scrape_types::Class,
+                        C: IContextMenuImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7583,7 +8000,7 @@ pub mod Steinberg {
                         target: *mut IContextMenuTarget,
                     ) -> tresult
                     where
-                        C: IContextMenuTrait + ::com_scrape_types::Class,
+                        C: IContextMenuImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7599,7 +8016,7 @@ pub mod Steinberg {
                         target: *mut IContextMenuTarget,
                     ) -> tresult
                     where
-                        C: IContextMenuTrait + ::com_scrape_types::Class,
+                        C: IContextMenuImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7615,7 +8032,7 @@ pub mod Steinberg {
                         y: UCoord,
                     ) -> tresult
                     where
-                        C: IContextMenuTrait + ::com_scrape_types::Class,
+                        C: IContextMenuImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7637,7 +8054,7 @@ pub mod Steinberg {
             }
             unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IContextMenu
             where
-                C: IContextMenuTrait + ::com_scrape_types::Class,
+                C: IContextMenuImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 const OBJ: Self = IContextMenu {
@@ -7726,6 +8143,12 @@ pub mod Steinberg {
                 tag: int32,
             ) -> tresult;
         }
+        pub trait IContextMenuTargetImpl {
+            fn executeMenuItem(
+                &self,
+                tag: int32,
+            ) -> tresult;
+        }
         impl<P> IContextMenuTargetTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7746,7 +8169,7 @@ pub mod Steinberg {
         impl IContextMenuTarget {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IContextMenuTargetVtbl
             where
-                C: IContextMenuTargetTrait + ::com_scrape_types::Class,
+                C: IContextMenuTargetImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn executeMenuItem<C, W, const OFFSET: isize>(
@@ -7754,7 +8177,7 @@ pub mod Steinberg {
                     tag: int32,
                 ) -> tresult
                 where
-                    C: IContextMenuTargetTrait + ::com_scrape_types::Class,
+                    C: IContextMenuTargetImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7771,7 +8194,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IContextMenuTarget
         where
-            C: IContextMenuTargetTrait + ::com_scrape_types::Class,
+            C: IContextMenuTargetImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IContextMenuTarget {
@@ -7863,6 +8286,32 @@ pub mod Steinberg {
                 sendToController: TBool,
             ) -> tresult;
         }
+        pub trait IDataExchangeHandlerImpl {
+            unsafe fn openQueue(
+                &self,
+                processor: *mut IAudioProcessor,
+                blockSize: uint32,
+                numBlocks: uint32,
+                alignment: uint32,
+                userContextID: DataExchangeUserContextID,
+                outID: *mut DataExchangeQueueID,
+            ) -> tresult;
+            fn closeQueue(
+                &self,
+                queueID: DataExchangeQueueID,
+            ) -> tresult;
+            unsafe fn lockBlock(
+                &self,
+                queueId: DataExchangeQueueID,
+                block: *mut DataExchangeBlock,
+            ) -> tresult;
+            fn freeBlock(
+                &self,
+                queueId: DataExchangeQueueID,
+                blockID: DataExchangeBlockID,
+                sendToController: TBool,
+            ) -> tresult;
+        }
         impl<P> IDataExchangeHandlerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -7932,7 +8381,7 @@ pub mod Steinberg {
         impl IDataExchangeHandler {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IDataExchangeHandlerVtbl
             where
-                C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+                C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn openQueue<C, W, const OFFSET: isize>(
@@ -7945,7 +8394,7 @@ pub mod Steinberg {
                     outID: *mut DataExchangeQueueID,
                 ) -> tresult
                 where
-                    C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7964,7 +8413,7 @@ pub mod Steinberg {
                     queueID: DataExchangeQueueID,
                 ) -> tresult
                 where
-                    C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7979,7 +8428,7 @@ pub mod Steinberg {
                     block: *mut DataExchangeBlock,
                 ) -> tresult
                 where
-                    C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -7996,7 +8445,7 @@ pub mod Steinberg {
                     sendToController: TBool,
                 ) -> tresult
                 where
-                    C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8018,7 +8467,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IDataExchangeHandler
         where
-            C: IDataExchangeHandlerTrait + ::com_scrape_types::Class,
+            C: IDataExchangeHandlerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IDataExchangeHandler {
@@ -8096,6 +8545,25 @@ pub mod Steinberg {
                 onBackgroundThread: TBool,
             );
         }
+        pub trait IDataExchangeReceiverImpl {
+            unsafe fn queueOpened(
+                &self,
+                userContextID: DataExchangeUserContextID,
+                blockSize: uint32,
+                dispatchOnBackgroundThread: *mut TBool,
+            );
+            fn queueClosed(
+                &self,
+                userContextID: DataExchangeUserContextID,
+            );
+            unsafe fn onDataExchangeBlocksReceived(
+                &self,
+                userContextID: DataExchangeUserContextID,
+                numBlocks: uint32,
+                blocks: *mut DataExchangeBlock,
+                onBackgroundThread: TBool,
+            );
+        }
         impl<P> IDataExchangeReceiverTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -8148,7 +8616,7 @@ pub mod Steinberg {
         impl IDataExchangeReceiver {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IDataExchangeReceiverVtbl
             where
-                C: IDataExchangeReceiverTrait + ::com_scrape_types::Class,
+                C: IDataExchangeReceiverImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn queueOpened<C, W, const OFFSET: isize>(
@@ -8158,7 +8626,7 @@ pub mod Steinberg {
                     dispatchOnBackgroundThread: *mut TBool,
                 )
                 where
-                    C: IDataExchangeReceiverTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeReceiverImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8174,7 +8642,7 @@ pub mod Steinberg {
                     userContextID: DataExchangeUserContextID,
                 )
                 where
-                    C: IDataExchangeReceiverTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeReceiverImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8191,7 +8659,7 @@ pub mod Steinberg {
                     onBackgroundThread: TBool,
                 )
                 where
-                    C: IDataExchangeReceiverTrait + ::com_scrape_types::Class,
+                    C: IDataExchangeReceiverImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8213,7 +8681,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IDataExchangeReceiver
         where
-            C: IDataExchangeReceiverTrait + ::com_scrape_types::Class,
+            C: IDataExchangeReceiverImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IDataExchangeReceiver {
@@ -8363,6 +8831,67 @@ pub mod Steinberg {
                 id: ParamID,
             ) -> ParamValue;
             unsafe fn setParamNormalized(
+                &self,
+                id: ParamID,
+                value: ParamValue,
+            ) -> tresult;
+            unsafe fn setComponentHandler(
+                &self,
+                handler: *mut IComponentHandler,
+            ) -> tresult;
+            unsafe fn createView(
+                &self,
+                name: FIDString,
+            ) -> *mut IPlugView;
+        }
+        pub trait IEditControllerImpl: IPluginBaseImpl {
+            unsafe fn setComponentState(
+                &self,
+                state: *mut IBStream,
+            ) -> tresult;
+            unsafe fn setState(
+                &self,
+                state: *mut IBStream,
+            ) -> tresult;
+            unsafe fn getState(
+                &self,
+                state: *mut IBStream,
+            ) -> tresult;
+            fn getParameterCount(
+                &self,
+            ) -> int32;
+            unsafe fn getParameterInfo(
+                &self,
+                paramIndex: int32,
+                info: *mut ParameterInfo,
+            ) -> tresult;
+            unsafe fn getParamStringByValue(
+                &self,
+                id: ParamID,
+                valueNormalized: ParamValue,
+                string: *mut String128,
+            ) -> tresult;
+            unsafe fn getParamValueByString(
+                &self,
+                id: ParamID,
+                string: *mut TChar,
+                valueNormalized: *mut ParamValue,
+            ) -> tresult;
+            fn normalizedParamToPlain(
+                &self,
+                id: ParamID,
+                valueNormalized: ParamValue,
+            ) -> ParamValue;
+            fn plainParamToNormalized(
+                &self,
+                id: ParamID,
+                plainValue: ParamValue,
+            ) -> ParamValue;
+            fn getParamNormalized(
+                &self,
+                id: ParamID,
+            ) -> ParamValue;
+            fn setParamNormalized(
                 &self,
                 id: ParamID,
                 value: ParamValue,
@@ -8543,7 +9072,7 @@ pub mod Steinberg {
         impl IEditController {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IEditControllerVtbl
             where
-                C: IEditControllerTrait + ::com_scrape_types::Class,
+                C: IEditControllerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setComponentState<C, W, const OFFSET: isize>(
@@ -8551,7 +9080,7 @@ pub mod Steinberg {
                     state: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8565,7 +9094,7 @@ pub mod Steinberg {
                     state: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8579,7 +9108,7 @@ pub mod Steinberg {
                     state: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8592,7 +9121,7 @@ pub mod Steinberg {
                     this: *mut IEditController,
                 ) -> int32
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8606,7 +9135,7 @@ pub mod Steinberg {
                     info: *mut ParameterInfo,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8623,7 +9152,7 @@ pub mod Steinberg {
                     string: *mut String128,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8641,7 +9170,7 @@ pub mod Steinberg {
                     valueNormalized: *mut ParamValue,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8658,7 +9187,7 @@ pub mod Steinberg {
                     valueNormalized: ParamValue,
                 ) -> ParamValue
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8674,7 +9203,7 @@ pub mod Steinberg {
                     plainValue: ParamValue,
                 ) -> ParamValue
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8689,7 +9218,7 @@ pub mod Steinberg {
                     id: ParamID,
                 ) -> ParamValue
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8704,7 +9233,7 @@ pub mod Steinberg {
                     value: ParamValue,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8719,7 +9248,7 @@ pub mod Steinberg {
                     handler: *mut IComponentHandler,
                 ) -> tresult
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8733,7 +9262,7 @@ pub mod Steinberg {
                     name: FIDString,
                 ) -> *mut IPlugView
                 where
-                    C: IEditControllerTrait + ::com_scrape_types::Class,
+                    C: IEditControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8762,7 +9291,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IEditController
         where
-            C: IEditControllerTrait + ::com_scrape_types::Class,
+            C: IEditControllerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IEditController {
@@ -8830,6 +9359,20 @@ pub mod Steinberg {
                 onlyCheck: TBool,
             ) -> tresult;
         }
+        pub trait IEditController2Impl {
+            fn setKnobMode(
+                &self,
+                mode: KnobMode,
+            ) -> tresult;
+            fn openHelp(
+                &self,
+                onlyCheck: TBool,
+            ) -> tresult;
+            fn openAboutBox(
+                &self,
+                onlyCheck: TBool,
+            ) -> tresult;
+        }
         impl<P> IEditController2Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -8872,7 +9415,7 @@ pub mod Steinberg {
         impl IEditController2 {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IEditController2Vtbl
             where
-                C: IEditController2Trait + ::com_scrape_types::Class,
+                C: IEditController2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn setKnobMode<C, W, const OFFSET: isize>(
@@ -8880,7 +9423,7 @@ pub mod Steinberg {
                     mode: KnobMode,
                 ) -> tresult
                 where
-                    C: IEditController2Trait + ::com_scrape_types::Class,
+                    C: IEditController2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8894,7 +9437,7 @@ pub mod Steinberg {
                     onlyCheck: TBool,
                 ) -> tresult
                 where
-                    C: IEditController2Trait + ::com_scrape_types::Class,
+                    C: IEditController2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8908,7 +9451,7 @@ pub mod Steinberg {
                     onlyCheck: TBool,
                 ) -> tresult
                 where
-                    C: IEditController2Trait + ::com_scrape_types::Class,
+                    C: IEditController2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -8927,7 +9470,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IEditController2
         where
-            C: IEditController2Trait + ::com_scrape_types::Class,
+            C: IEditController2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IEditController2 {
@@ -8987,6 +9530,16 @@ pub mod Steinberg {
                 paramID: ParamID,
             ) -> tresult;
         }
+        pub trait IEditControllerHostEditingImpl {
+            fn beginEditFromHost(
+                &self,
+                paramID: ParamID,
+            ) -> tresult;
+            fn endEditFromHost(
+                &self,
+                paramID: ParamID,
+            ) -> tresult;
+        }
         impl<P> IEditControllerHostEditingTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9018,7 +9571,7 @@ pub mod Steinberg {
         impl IEditControllerHostEditing {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IEditControllerHostEditingVtbl
             where
-                C: IEditControllerHostEditingTrait + ::com_scrape_types::Class,
+                C: IEditControllerHostEditingImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn beginEditFromHost<C, W, const OFFSET: isize>(
@@ -9026,7 +9579,7 @@ pub mod Steinberg {
                     paramID: ParamID,
                 ) -> tresult
                 where
-                    C: IEditControllerHostEditingTrait + ::com_scrape_types::Class,
+                    C: IEditControllerHostEditingImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9040,7 +9593,7 @@ pub mod Steinberg {
                     paramID: ParamID,
                 ) -> tresult
                 where
-                    C: IEditControllerHostEditingTrait + ::com_scrape_types::Class,
+                    C: IEditControllerHostEditingImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9058,7 +9611,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IEditControllerHostEditing
         where
-            C: IEditControllerHostEditingTrait + ::com_scrape_types::Class,
+            C: IEditControllerHostEditingImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IEditControllerHostEditing {
@@ -9126,6 +9679,20 @@ pub mod Steinberg {
                 e: *mut Event,
             ) -> tresult;
         }
+        pub trait IEventListImpl {
+            fn getEventCount(
+                &self,
+            ) -> int32;
+            unsafe fn getEvent(
+                &self,
+                index: int32,
+                e: *mut Event,
+            ) -> tresult;
+            unsafe fn addEvent(
+                &self,
+                e: *mut Event,
+            ) -> tresult;
+        }
         impl<P> IEventListTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9168,14 +9735,14 @@ pub mod Steinberg {
         impl IEventList {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IEventListVtbl
             where
-                C: IEventListTrait + ::com_scrape_types::Class,
+                C: IEventListImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getEventCount<C, W, const OFFSET: isize>(
                     this: *mut IEventList,
                 ) -> int32
                 where
-                    C: IEventListTrait + ::com_scrape_types::Class,
+                    C: IEventListImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9189,7 +9756,7 @@ pub mod Steinberg {
                     e: *mut Event,
                 ) -> tresult
                 where
-                    C: IEventListTrait + ::com_scrape_types::Class,
+                    C: IEventListImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9204,7 +9771,7 @@ pub mod Steinberg {
                     e: *mut Event,
                 ) -> tresult
                 where
-                    C: IEventListTrait + ::com_scrape_types::Class,
+                    C: IEventListImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9223,7 +9790,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IEventList
         where
-            C: IEventListTrait + ::com_scrape_types::Class,
+            C: IEventListImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IEventList {
@@ -9287,6 +9854,7 @@ pub mod Steinberg {
                 obj: *mut *mut ::std::ffi::c_void,
             ) -> tresult;
         }
+        pub use self::IHostApplicationTrait as IHostApplicationImpl;
         impl<P> IHostApplicationTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9418,6 +9986,12 @@ pub mod Steinberg {
                 newState: TBool,
             );
         }
+        pub trait IInterAppAudioConnectionNotificationImpl {
+            fn onInterAppAudioConnectionStateChange(
+                &self,
+                newState: TBool,
+            );
+        }
         impl<P> IInterAppAudioConnectionNotificationTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9438,7 +10012,7 @@ pub mod Steinberg {
         impl IInterAppAudioConnectionNotification {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IInterAppAudioConnectionNotificationVtbl
             where
-                C: IInterAppAudioConnectionNotificationTrait + ::com_scrape_types::Class,
+                C: IInterAppAudioConnectionNotificationImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn onInterAppAudioConnectionStateChange<C, W, const OFFSET: isize>(
@@ -9446,7 +10020,7 @@ pub mod Steinberg {
                     newState: TBool,
                 )
                 where
-                    C: IInterAppAudioConnectionNotificationTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioConnectionNotificationImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9463,7 +10037,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IInterAppAudioConnectionNotification
         where
-            C: IInterAppAudioConnectionNotificationTrait + ::com_scrape_types::Class,
+            C: IInterAppAudioConnectionNotificationImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IInterAppAudioConnectionNotification {
@@ -9567,6 +10141,38 @@ pub mod Steinberg {
                 &self,
             ) -> tresult;
         }
+        pub trait IInterAppAudioHostImpl {
+            unsafe fn getScreenSize(
+                &self,
+                size: *mut ViewRect,
+                scale: *mut f32,
+            ) -> tresult;
+            fn connectedToHost(
+                &self,
+            ) -> tresult;
+            fn switchToHost(
+                &self,
+            ) -> tresult;
+            fn sendRemoteControlEvent(
+                &self,
+                event: uint32,
+            ) -> tresult;
+            unsafe fn getHostIcon(
+                &self,
+                icon: *mut *mut ::std::ffi::c_void,
+            ) -> tresult;
+            unsafe fn scheduleEventFromUI(
+                &self,
+                event: *mut Event,
+            ) -> tresult;
+            unsafe fn createPresetManager(
+                &self,
+                cid: *const TUID,
+            ) -> *mut IInterAppAudioPresetManager;
+            fn showSettingsView(
+                &self,
+            ) -> tresult;
+        }
         impl<P> IInterAppAudioHostTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9660,7 +10266,7 @@ pub mod Steinberg {
         impl IInterAppAudioHost {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IInterAppAudioHostVtbl
             where
-                C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getScreenSize<C, W, const OFFSET: isize>(
@@ -9669,7 +10275,7 @@ pub mod Steinberg {
                     scale: *mut f32,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9683,7 +10289,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioHost,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9695,7 +10301,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioHost,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9708,7 +10314,7 @@ pub mod Steinberg {
                     event: uint32,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9722,7 +10328,7 @@ pub mod Steinberg {
                     icon: *mut *mut ::std::ffi::c_void,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9736,7 +10342,7 @@ pub mod Steinberg {
                     event: *mut Event,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9750,7 +10356,7 @@ pub mod Steinberg {
                     cid: *const TUID,
                 ) -> *mut IInterAppAudioPresetManager
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9763,7 +10369,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioHost,
                 ) -> tresult
                 where
-                    C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9786,7 +10392,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IInterAppAudioHost
         where
-            C: IInterAppAudioHostTrait + ::com_scrape_types::Class,
+            C: IInterAppAudioHostImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IInterAppAudioHost {
@@ -9854,6 +10460,20 @@ pub mod Steinberg {
                 &self,
             ) -> tresult;
         }
+        pub trait IInterAppAudioPresetManagerImpl {
+            fn runLoadPresetBrowser(
+                &self,
+            ) -> tresult;
+            fn runSavePresetBrowser(
+                &self,
+            ) -> tresult;
+            fn loadNextPreset(
+                &self,
+            ) -> tresult;
+            fn loadPreviousPreset(
+                &self,
+            ) -> tresult;
+        }
         impl<P> IInterAppAudioPresetManagerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -9899,14 +10519,14 @@ pub mod Steinberg {
         impl IInterAppAudioPresetManager {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IInterAppAudioPresetManagerVtbl
             where
-                C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+                C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn runLoadPresetBrowser<C, W, const OFFSET: isize>(
                     this: *mut IInterAppAudioPresetManager,
                 ) -> tresult
                 where
-                    C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9918,7 +10538,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioPresetManager,
                 ) -> tresult
                 where
-                    C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9930,7 +10550,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioPresetManager,
                 ) -> tresult
                 where
-                    C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9942,7 +10562,7 @@ pub mod Steinberg {
                     this: *mut IInterAppAudioPresetManager,
                 ) -> tresult
                 where
-                    C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+                    C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -9961,7 +10581,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IInterAppAudioPresetManager
         where
-            C: IInterAppAudioPresetManagerTrait + ::com_scrape_types::Class,
+            C: IInterAppAudioPresetManagerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IInterAppAudioPresetManager {
@@ -10029,6 +10649,20 @@ pub mod Steinberg {
                 info: *mut KeyswitchInfo,
             ) -> tresult;
         }
+        pub trait IKeyswitchControllerImpl {
+            fn getKeyswitchCount(
+                &self,
+                busIndex: int32,
+                channel: int16,
+            ) -> int32;
+            unsafe fn getKeyswitchInfo(
+                &self,
+                busIndex: int32,
+                channel: int16,
+                keySwitchIndex: int32,
+                info: *mut KeyswitchInfo,
+            ) -> tresult;
+        }
         impl<P> IKeyswitchControllerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10068,7 +10702,7 @@ pub mod Steinberg {
         impl IKeyswitchController {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IKeyswitchControllerVtbl
             where
-                C: IKeyswitchControllerTrait + ::com_scrape_types::Class,
+                C: IKeyswitchControllerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getKeyswitchCount<C, W, const OFFSET: isize>(
@@ -10077,7 +10711,7 @@ pub mod Steinberg {
                     channel: int16,
                 ) -> int32
                 where
-                    C: IKeyswitchControllerTrait + ::com_scrape_types::Class,
+                    C: IKeyswitchControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10095,7 +10729,7 @@ pub mod Steinberg {
                     info: *mut KeyswitchInfo,
                 ) -> tresult
                 where
-                    C: IKeyswitchControllerTrait + ::com_scrape_types::Class,
+                    C: IKeyswitchControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10116,7 +10750,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IKeyswitchController
         where
-            C: IKeyswitchControllerTrait + ::com_scrape_types::Class,
+            C: IKeyswitchControllerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IKeyswitchController {
@@ -10180,6 +10814,18 @@ pub mod Steinberg {
                 &self,
             ) -> *mut IAttributeList;
         }
+        pub trait IMessageImpl {
+            fn getMessageID(
+                &self,
+            ) -> FIDString;
+            unsafe fn setMessageID(
+                &self,
+                id: FIDString,
+            );
+            fn getAttributes(
+                &self,
+            ) -> *mut IAttributeList;
+        }
         impl<P> IMessageTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10218,14 +10864,14 @@ pub mod Steinberg {
         impl IMessage {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IMessageVtbl
             where
-                C: IMessageTrait + ::com_scrape_types::Class,
+                C: IMessageImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getMessageID<C, W, const OFFSET: isize>(
                     this: *mut IMessage,
                 ) -> FIDString
                 where
-                    C: IMessageTrait + ::com_scrape_types::Class,
+                    C: IMessageImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10238,7 +10884,7 @@ pub mod Steinberg {
                     id: FIDString,
                 )
                 where
-                    C: IMessageTrait + ::com_scrape_types::Class,
+                    C: IMessageImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10251,7 +10897,7 @@ pub mod Steinberg {
                     this: *mut IMessage,
                 ) -> *mut IAttributeList
                 where
-                    C: IMessageTrait + ::com_scrape_types::Class,
+                    C: IMessageImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10269,7 +10915,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IMessage
         where
-            C: IMessageTrait + ::com_scrape_types::Class,
+            C: IMessageImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IMessage {
@@ -10325,6 +10971,14 @@ pub mod Steinberg {
                 midiCC: CtrlNumber,
             ) -> tresult;
         }
+        pub trait IMidiLearnImpl {
+            fn onLiveMIDIControllerInput(
+                &self,
+                busIndex: int32,
+                channel: int16,
+                midiCC: CtrlNumber,
+            ) -> tresult;
+        }
         impl<P> IMidiLearnTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10349,7 +11003,7 @@ pub mod Steinberg {
         impl IMidiLearn {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IMidiLearnVtbl
             where
-                C: IMidiLearnTrait + ::com_scrape_types::Class,
+                C: IMidiLearnImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn onLiveMIDIControllerInput<C, W, const OFFSET: isize>(
@@ -10359,7 +11013,7 @@ pub mod Steinberg {
                     midiCC: CtrlNumber,
                 ) -> tresult
                 where
-                    C: IMidiLearnTrait + ::com_scrape_types::Class,
+                    C: IMidiLearnImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10378,7 +11032,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IMidiLearn
         where
-            C: IMidiLearnTrait + ::com_scrape_types::Class,
+            C: IMidiLearnImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IMidiLearn {
@@ -10446,6 +11100,20 @@ pub mod Steinberg {
                 midiCC: CtrlNumber,
             ) -> tresult;
         }
+        pub trait IMidiLearn2Impl {
+            unsafe fn onLiveMidi2ControllerInput(
+                &self,
+                index: BusIndex,
+                channel: MidiChannel,
+                midiCC: Midi2Controller,
+            ) -> tresult;
+            fn onLiveMidi1ControllerInput(
+                &self,
+                index: BusIndex,
+                channel: MidiChannel,
+                midiCC: CtrlNumber,
+            ) -> tresult;
+        }
         impl<P> IMidiLearn2Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10485,7 +11153,7 @@ pub mod Steinberg {
         impl IMidiLearn2 {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IMidiLearn2Vtbl
             where
-                C: IMidiLearn2Trait + ::com_scrape_types::Class,
+                C: IMidiLearn2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn onLiveMidi2ControllerInput<C, W, const OFFSET: isize>(
@@ -10495,7 +11163,7 @@ pub mod Steinberg {
                     midiCC: Midi2Controller,
                 ) -> tresult
                 where
-                    C: IMidiLearn2Trait + ::com_scrape_types::Class,
+                    C: IMidiLearn2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10513,7 +11181,7 @@ pub mod Steinberg {
                     midiCC: CtrlNumber,
                 ) -> tresult
                 where
-                    C: IMidiLearn2Trait + ::com_scrape_types::Class,
+                    C: IMidiLearn2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10533,7 +11201,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IMidiLearn2
         where
-            C: IMidiLearn2Trait + ::com_scrape_types::Class,
+            C: IMidiLearn2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IMidiLearn2 {
@@ -10591,6 +11259,7 @@ pub mod Steinberg {
                 id: *mut ParamID,
             ) -> tresult;
         }
+        pub use self::IMidiMappingTrait as IMidiMappingImpl;
         impl<P> IMidiMappingTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10728,6 +11397,26 @@ pub mod Steinberg {
                 list: *const Midi1ControllerParamIDAssignmentList,
             ) -> tresult;
         }
+        pub trait IMidiMapping2Impl {
+            fn getNumMidi2ControllerAssignments(
+                &self,
+                direction: BusDirections,
+            ) -> uint32;
+            unsafe fn getMidi2ControllerAssignments(
+                &self,
+                direction: BusDirections,
+                list: *const Midi2ControllerParamIDAssignmentList,
+            ) -> tresult;
+            fn getNumMidi1ControllerAssignments(
+                &self,
+                direction: BusDirections,
+            ) -> uint32;
+            unsafe fn getMidi1ControllerAssignments(
+                &self,
+                direction: BusDirections,
+                list: *const Midi1ControllerParamIDAssignmentList,
+            ) -> tresult;
+        }
         impl<P> IMidiMapping2Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -10785,7 +11474,7 @@ pub mod Steinberg {
         impl IMidiMapping2 {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IMidiMapping2Vtbl
             where
-                C: IMidiMapping2Trait + ::com_scrape_types::Class,
+                C: IMidiMapping2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getNumMidi2ControllerAssignments<C, W, const OFFSET: isize>(
@@ -10793,7 +11482,7 @@ pub mod Steinberg {
                     direction: BusDirections,
                 ) -> uint32
                 where
-                    C: IMidiMapping2Trait + ::com_scrape_types::Class,
+                    C: IMidiMapping2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10808,7 +11497,7 @@ pub mod Steinberg {
                     list: *const Midi2ControllerParamIDAssignmentList,
                 ) -> tresult
                 where
-                    C: IMidiMapping2Trait + ::com_scrape_types::Class,
+                    C: IMidiMapping2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10823,7 +11512,7 @@ pub mod Steinberg {
                     direction: BusDirections,
                 ) -> uint32
                 where
-                    C: IMidiMapping2Trait + ::com_scrape_types::Class,
+                    C: IMidiMapping2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10838,7 +11527,7 @@ pub mod Steinberg {
                     list: *const Midi1ControllerParamIDAssignmentList,
                 ) -> tresult
                 where
-                    C: IMidiMapping2Trait + ::com_scrape_types::Class,
+                    C: IMidiMapping2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -10859,7 +11548,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IMidiMapping2
         where
-            C: IMidiMapping2Trait + ::com_scrape_types::Class,
+            C: IMidiMapping2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IMidiMapping2 {
@@ -10931,6 +11620,36 @@ pub mod Steinberg {
         }
         pub trait INoteExpressionControllerTrait {
             unsafe fn getNoteExpressionCount(
+                &self,
+                busIndex: int32,
+                channel: int16,
+            ) -> int32;
+            unsafe fn getNoteExpressionInfo(
+                &self,
+                busIndex: int32,
+                channel: int16,
+                noteExpressionIndex: int32,
+                info: *mut NoteExpressionTypeInfo,
+            ) -> tresult;
+            unsafe fn getNoteExpressionStringByValue(
+                &self,
+                busIndex: int32,
+                channel: int16,
+                id: NoteExpressionTypeID,
+                valueNormalized: NoteExpressionValue,
+                string: *mut String128,
+            ) -> tresult;
+            unsafe fn getNoteExpressionValueByString(
+                &self,
+                busIndex: int32,
+                channel: int16,
+                id: NoteExpressionTypeID,
+                string: *const TChar,
+                valueNormalized: *mut NoteExpressionValue,
+            ) -> tresult;
+        }
+        pub trait INoteExpressionControllerImpl {
+            fn getNoteExpressionCount(
                 &self,
                 busIndex: int32,
                 channel: int16,
@@ -11036,7 +11755,7 @@ pub mod Steinberg {
         impl INoteExpressionController {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> INoteExpressionControllerVtbl
             where
-                C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+                C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getNoteExpressionCount<C, W, const OFFSET: isize>(
@@ -11045,7 +11764,7 @@ pub mod Steinberg {
                     channel: int16,
                 ) -> int32
                 where
-                    C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+                    C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11063,7 +11782,7 @@ pub mod Steinberg {
                     info: *mut NoteExpressionTypeInfo,
                 ) -> tresult
                 where
-                    C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+                    C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11084,7 +11803,7 @@ pub mod Steinberg {
                     string: *mut String128,
                 ) -> tresult
                 where
-                    C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+                    C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11106,7 +11825,7 @@ pub mod Steinberg {
                     valueNormalized: *mut NoteExpressionValue,
                 ) -> tresult
                 where
-                    C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+                    C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11130,7 +11849,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for INoteExpressionController
         where
-            C: INoteExpressionControllerTrait + ::com_scrape_types::Class,
+            C: INoteExpressionControllerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = INoteExpressionController {
@@ -11186,6 +11905,7 @@ pub mod Steinberg {
                 list: *mut PhysicalUIMapList,
             ) -> tresult;
         }
+        pub use self::INoteExpressionPhysicalUIMappingTrait as INoteExpressionPhysicalUIMappingImpl;
         impl<P> INoteExpressionPhysicalUIMappingTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11319,6 +12039,26 @@ pub mod Steinberg {
                 index: *mut int32,
             ) -> tresult;
         }
+        pub trait IParamValueQueueImpl {
+            fn getParameterId(
+                &self,
+            ) -> ParamID;
+            fn getPointCount(
+                &self,
+            ) -> int32;
+            unsafe fn getPoint(
+                &self,
+                index: int32,
+                sampleOffset: *mut int32,
+                value: *mut ParamValue,
+            ) -> tresult;
+            unsafe fn addPoint(
+                &self,
+                sampleOffset: int32,
+                value: ParamValue,
+                index: *mut int32,
+            ) -> tresult;
+        }
         impl<P> IParamValueQueueTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11376,14 +12116,14 @@ pub mod Steinberg {
         impl IParamValueQueue {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IParamValueQueueVtbl
             where
-                C: IParamValueQueueTrait + ::com_scrape_types::Class,
+                C: IParamValueQueueImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getParameterId<C, W, const OFFSET: isize>(
                     this: *mut IParamValueQueue,
                 ) -> ParamID
                 where
-                    C: IParamValueQueueTrait + ::com_scrape_types::Class,
+                    C: IParamValueQueueImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11395,7 +12135,7 @@ pub mod Steinberg {
                     this: *mut IParamValueQueue,
                 ) -> int32
                 where
-                    C: IParamValueQueueTrait + ::com_scrape_types::Class,
+                    C: IParamValueQueueImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11410,7 +12150,7 @@ pub mod Steinberg {
                     value: *mut ParamValue,
                 ) -> tresult
                 where
-                    C: IParamValueQueueTrait + ::com_scrape_types::Class,
+                    C: IParamValueQueueImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11428,7 +12168,7 @@ pub mod Steinberg {
                     index: *mut int32,
                 ) -> tresult
                 where
-                    C: IParamValueQueueTrait + ::com_scrape_types::Class,
+                    C: IParamValueQueueImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11450,7 +12190,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IParamValueQueue
         where
-            C: IParamValueQueueTrait + ::com_scrape_types::Class,
+            C: IParamValueQueueImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IParamValueQueue {
@@ -11518,6 +12258,20 @@ pub mod Steinberg {
                 index: *mut int32,
             ) -> *mut IParamValueQueue;
         }
+        pub trait IParameterChangesImpl {
+            fn getParameterCount(
+                &self,
+            ) -> int32;
+            fn getParameterData(
+                &self,
+                index: int32,
+            ) -> *mut IParamValueQueue;
+            unsafe fn addParameterData(
+                &self,
+                id: *const ParamID,
+                index: *mut int32,
+            ) -> *mut IParamValueQueue;
+        }
         impl<P> IParameterChangesTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11560,14 +12314,14 @@ pub mod Steinberg {
         impl IParameterChanges {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IParameterChangesVtbl
             where
-                C: IParameterChangesTrait + ::com_scrape_types::Class,
+                C: IParameterChangesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getParameterCount<C, W, const OFFSET: isize>(
                     this: *mut IParameterChanges,
                 ) -> int32
                 where
-                    C: IParameterChangesTrait + ::com_scrape_types::Class,
+                    C: IParameterChangesImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11580,7 +12334,7 @@ pub mod Steinberg {
                     index: int32,
                 ) -> *mut IParamValueQueue
                 where
-                    C: IParameterChangesTrait + ::com_scrape_types::Class,
+                    C: IParameterChangesImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11595,7 +12349,7 @@ pub mod Steinberg {
                     index: *mut int32,
                 ) -> *mut IParamValueQueue
                 where
-                    C: IParameterChangesTrait + ::com_scrape_types::Class,
+                    C: IParameterChangesImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -11615,7 +12369,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IParameterChanges
         where
-            C: IParameterChangesTrait + ::com_scrape_types::Class,
+            C: IParameterChangesImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IParameterChanges {
@@ -11671,6 +12425,7 @@ pub mod Steinberg {
                 resultTag: *mut ParamID,
             ) -> tresult;
         }
+        pub use self::IParameterFinderTrait as IParameterFinderImpl;
         impl<P> IParameterFinderTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11780,6 +12535,7 @@ pub mod Steinberg {
                 paramID: *mut ParamID,
             ) -> tresult;
         }
+        pub use self::IParameterFunctionNameTrait as IParameterFunctionNameImpl;
         impl<P> IParameterFunctionNameTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11885,6 +12641,7 @@ pub mod Steinberg {
                 _iid: *const TUID,
             ) -> tresult;
         }
+        pub use self::IPlugInterfaceSupportTrait as IPlugInterfaceSupportImpl;
         impl<P> IPlugInterfaceSupportTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -11982,6 +12739,7 @@ pub mod Steinberg {
                 prefetchable: *mut PrefetchableSupport,
             ) -> tresult;
         }
+        pub use self::IPrefetchableSupportTrait as IPrefetchableSupportImpl;
         impl<P> IPrefetchableSupportTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -12082,6 +12840,11 @@ pub mod Steinberg {
                     &self,
                 ) -> uint32;
             }
+            pub trait IProcessContextRequirementsImpl {
+                fn getProcessContextRequirements(
+                    &self,
+                ) -> uint32;
+            }
             impl<P> IProcessContextRequirementsTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
@@ -12100,14 +12863,14 @@ pub mod Steinberg {
             impl IProcessContextRequirements {
                 const fn make_vtbl<C, W, const OFFSET: isize>() -> IProcessContextRequirementsVtbl
                 where
-                    C: IProcessContextRequirementsTrait + ::com_scrape_types::Class,
+                    C: IProcessContextRequirementsImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     unsafe extern "system" fn getProcessContextRequirements<C, W, const OFFSET: isize>(
                         this: *mut IProcessContextRequirements,
                     ) -> uint32
                     where
-                        C: IProcessContextRequirementsTrait + ::com_scrape_types::Class,
+                        C: IProcessContextRequirementsImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12123,7 +12886,7 @@ pub mod Steinberg {
             }
             unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IProcessContextRequirements
             where
-                C: IProcessContextRequirementsTrait + ::com_scrape_types::Class,
+                C: IProcessContextRequirementsImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 const OBJ: Self = IProcessContextRequirements {
@@ -12221,6 +12984,24 @@ pub mod Steinberg {
                 data: *mut IBStream,
             ) -> tresult;
         }
+        pub trait IProgramListDataImpl {
+            fn programDataSupported(
+                &self,
+                listId: ProgramListID,
+            ) -> tresult;
+            unsafe fn getProgramData(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+                data: *mut IBStream,
+            ) -> tresult;
+            unsafe fn setProgramData(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+                data: *mut IBStream,
+            ) -> tresult;
+        }
         impl<P> IProgramListDataTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -12271,7 +13052,7 @@ pub mod Steinberg {
         impl IProgramListData {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IProgramListDataVtbl
             where
-                C: IProgramListDataTrait + ::com_scrape_types::Class,
+                C: IProgramListDataImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn programDataSupported<C, W, const OFFSET: isize>(
@@ -12279,7 +13060,7 @@ pub mod Steinberg {
                     listId: ProgramListID,
                 ) -> tresult
                 where
-                    C: IProgramListDataTrait + ::com_scrape_types::Class,
+                    C: IProgramListDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12295,7 +13076,7 @@ pub mod Steinberg {
                     data: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IProgramListDataTrait + ::com_scrape_types::Class,
+                    C: IProgramListDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12313,7 +13094,7 @@ pub mod Steinberg {
                     data: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IProgramListDataTrait + ::com_scrape_types::Class,
+                    C: IProgramListDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12334,7 +13115,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IProgramListData
         where
-            C: IProgramListDataTrait + ::com_scrape_types::Class,
+            C: IProgramListDataImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IProgramListData {
@@ -12413,6 +13194,23 @@ pub mod Steinberg {
                     id: ID,
                 ) -> tresult;
             }
+            pub trait IProgressImpl {
+                unsafe fn start(
+                    &self,
+                    r#type: ProgressType,
+                    optionalDescription: *const tchar,
+                    outID: *mut ID,
+                ) -> tresult;
+                fn update(
+                    &self,
+                    id: ID,
+                    normValue: ParamValue,
+                ) -> tresult;
+                fn finish(
+                    &self,
+                    id: ID,
+                ) -> tresult;
+            }
             impl<P> IProgressTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
@@ -12461,7 +13259,7 @@ pub mod Steinberg {
             impl IProgress {
                 const fn make_vtbl<C, W, const OFFSET: isize>() -> IProgressVtbl
                 where
-                    C: IProgressTrait + ::com_scrape_types::Class,
+                    C: IProgressImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     unsafe extern "system" fn start<C, W, const OFFSET: isize>(
@@ -12471,7 +13269,7 @@ pub mod Steinberg {
                         outID: *mut ID,
                     ) -> tresult
                     where
-                        C: IProgressTrait + ::com_scrape_types::Class,
+                        C: IProgressImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12488,7 +13286,7 @@ pub mod Steinberg {
                         normValue: ParamValue,
                     ) -> tresult
                     where
-                        C: IProgressTrait + ::com_scrape_types::Class,
+                        C: IProgressImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12503,7 +13301,7 @@ pub mod Steinberg {
                         id: ID,
                     ) -> tresult
                     where
-                        C: IProgressTrait + ::com_scrape_types::Class,
+                        C: IProgressImpl + ::com_scrape_types::Class,
                         W: ::com_scrape_types::Wrapper<C>,
                     {
                         let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12522,7 +13320,7 @@ pub mod Steinberg {
             }
             unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IProgress
             where
-                C: IProgressTrait + ::com_scrape_types::Class,
+                C: IProgressImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 const OBJ: Self = IProgress {
@@ -12592,6 +13390,7 @@ pub mod Steinberg {
                 newParamID: *mut ParamID,
             ) -> tresult;
         }
+        pub use self::IRemapParamIDTrait as IRemapParamIDImpl;
         impl<P> IRemapParamIDTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -12703,6 +13502,15 @@ pub mod Steinberg {
                 &self,
             ) -> *mut IAttributeList;
         }
+        pub trait IStreamAttributesImpl {
+            unsafe fn getFileName(
+                &self,
+                name: *mut String128,
+            ) -> tresult;
+            fn getAttributes(
+                &self,
+            ) -> *mut IAttributeList;
+        }
         impl<P> IStreamAttributesTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -12732,7 +13540,7 @@ pub mod Steinberg {
         impl IStreamAttributes {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IStreamAttributesVtbl
             where
-                C: IStreamAttributesTrait + ::com_scrape_types::Class,
+                C: IStreamAttributesImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getFileName<C, W, const OFFSET: isize>(
@@ -12740,7 +13548,7 @@ pub mod Steinberg {
                     name: *mut String128,
                 ) -> tresult
                 where
-                    C: IStreamAttributesTrait + ::com_scrape_types::Class,
+                    C: IStreamAttributesImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12753,7 +13561,7 @@ pub mod Steinberg {
                     this: *mut IStreamAttributes,
                 ) -> *mut IAttributeList
                 where
-                    C: IStreamAttributesTrait + ::com_scrape_types::Class,
+                    C: IStreamAttributesImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12770,7 +13578,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IStreamAttributes
         where
-            C: IStreamAttributesTrait + ::com_scrape_types::Class,
+            C: IStreamAttributesImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IStreamAttributes {
@@ -12842,6 +13650,22 @@ pub mod Steinberg {
                 data: *mut IBStream,
             ) -> tresult;
         }
+        pub trait IUnitDataImpl {
+            fn unitDataSupported(
+                &self,
+                unitID: UnitID,
+            ) -> tresult;
+            unsafe fn getUnitData(
+                &self,
+                unitId: UnitID,
+                data: *mut IBStream,
+            ) -> tresult;
+            unsafe fn setUnitData(
+                &self,
+                unitId: UnitID,
+                data: *mut IBStream,
+            ) -> tresult;
+        }
         impl<P> IUnitDataTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -12888,7 +13712,7 @@ pub mod Steinberg {
         impl IUnitData {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IUnitDataVtbl
             where
-                C: IUnitDataTrait + ::com_scrape_types::Class,
+                C: IUnitDataImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn unitDataSupported<C, W, const OFFSET: isize>(
@@ -12896,7 +13720,7 @@ pub mod Steinberg {
                     unitID: UnitID,
                 ) -> tresult
                 where
-                    C: IUnitDataTrait + ::com_scrape_types::Class,
+                    C: IUnitDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12911,7 +13735,7 @@ pub mod Steinberg {
                     data: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IUnitDataTrait + ::com_scrape_types::Class,
+                    C: IUnitDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12927,7 +13751,7 @@ pub mod Steinberg {
                     data: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IUnitDataTrait + ::com_scrape_types::Class,
+                    C: IUnitDataImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -12947,7 +13771,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IUnitData
         where
-            C: IUnitDataTrait + ::com_scrape_types::Class,
+            C: IUnitDataImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IUnitData {
@@ -13009,6 +13833,17 @@ pub mod Steinberg {
                 programIndex: int32,
             ) -> tresult;
         }
+        pub trait IUnitHandlerImpl {
+            fn notifyUnitSelection(
+                &self,
+                unitId: UnitID,
+            ) -> tresult;
+            fn notifyProgramListChange(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+            ) -> tresult;
+        }
         impl<P> IUnitHandlerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -13042,7 +13877,7 @@ pub mod Steinberg {
         impl IUnitHandler {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IUnitHandlerVtbl
             where
-                C: IUnitHandlerTrait + ::com_scrape_types::Class,
+                C: IUnitHandlerImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn notifyUnitSelection<C, W, const OFFSET: isize>(
@@ -13050,7 +13885,7 @@ pub mod Steinberg {
                     unitId: UnitID,
                 ) -> tresult
                 where
-                    C: IUnitHandlerTrait + ::com_scrape_types::Class,
+                    C: IUnitHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13065,7 +13900,7 @@ pub mod Steinberg {
                     programIndex: int32,
                 ) -> tresult
                 where
-                    C: IUnitHandlerTrait + ::com_scrape_types::Class,
+                    C: IUnitHandlerImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13084,7 +13919,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IUnitHandler
         where
-            C: IUnitHandlerTrait + ::com_scrape_types::Class,
+            C: IUnitHandlerImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IUnitHandler {
@@ -13134,6 +13969,11 @@ pub mod Steinberg {
                 &self,
             ) -> tresult;
         }
+        pub trait IUnitHandler2Impl {
+            fn notifyUnitByBusChange(
+                &self,
+            ) -> tresult;
+        }
         impl<P> IUnitHandler2Trait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -13152,14 +13992,14 @@ pub mod Steinberg {
         impl IUnitHandler2 {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IUnitHandler2Vtbl
             where
-                C: IUnitHandler2Trait + ::com_scrape_types::Class,
+                C: IUnitHandler2Impl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn notifyUnitByBusChange<C, W, const OFFSET: isize>(
                     this: *mut IUnitHandler2,
                 ) -> tresult
                 where
-                    C: IUnitHandler2Trait + ::com_scrape_types::Class,
+                    C: IUnitHandler2Impl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13175,7 +14015,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IUnitHandler2
         where
-            C: IUnitHandler2Trait + ::com_scrape_types::Class,
+            C: IUnitHandler2Impl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IUnitHandler2 {
@@ -13325,6 +14165,70 @@ pub mod Steinberg {
                 &self,
             ) -> UnitID;
             unsafe fn selectUnit(
+                &self,
+                unitId: UnitID,
+            ) -> tresult;
+            unsafe fn getUnitByBus(
+                &self,
+                r#type: MediaType,
+                dir: BusDirection,
+                busIndex: int32,
+                channel: int32,
+                unitId: *mut UnitID,
+            ) -> tresult;
+            unsafe fn setUnitProgramData(
+                &self,
+                listOrUnitId: int32,
+                programIndex: int32,
+                data: *mut IBStream,
+            ) -> tresult;
+        }
+        pub trait IUnitInfoImpl {
+            fn getUnitCount(
+                &self,
+            ) -> int32;
+            unsafe fn getUnitInfo(
+                &self,
+                unitIndex: int32,
+                info: *mut UnitInfo,
+            ) -> tresult;
+            fn getProgramListCount(
+                &self,
+            ) -> int32;
+            unsafe fn getProgramListInfo(
+                &self,
+                listIndex: int32,
+                info: *mut ProgramListInfo,
+            ) -> tresult;
+            unsafe fn getProgramName(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+                name: *mut String128,
+            ) -> tresult;
+            unsafe fn getProgramInfo(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+                attributeId: CString,
+                attributeValue: *mut String128,
+            ) -> tresult;
+            fn hasProgramPitchNames(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+            ) -> tresult;
+            unsafe fn getProgramPitchName(
+                &self,
+                listId: ProgramListID,
+                programIndex: int32,
+                midiPitch: int16,
+                name: *mut String128,
+            ) -> tresult;
+            fn getSelectedUnit(
+                &self,
+            ) -> UnitID;
+            fn selectUnit(
                 &self,
                 unitId: UnitID,
             ) -> tresult;
@@ -13512,14 +14416,14 @@ pub mod Steinberg {
         impl IUnitInfo {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IUnitInfoVtbl
             where
-                C: IUnitInfoTrait + ::com_scrape_types::Class,
+                C: IUnitInfoImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn getUnitCount<C, W, const OFFSET: isize>(
                     this: *mut IUnitInfo,
                 ) -> int32
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13533,7 +14437,7 @@ pub mod Steinberg {
                     info: *mut UnitInfo,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13547,7 +14451,7 @@ pub mod Steinberg {
                     this: *mut IUnitInfo,
                 ) -> int32
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13561,7 +14465,7 @@ pub mod Steinberg {
                     info: *mut ProgramListInfo,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13578,7 +14482,7 @@ pub mod Steinberg {
                     name: *mut String128,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13597,7 +14501,7 @@ pub mod Steinberg {
                     attributeValue: *mut String128,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13615,7 +14519,7 @@ pub mod Steinberg {
                     programIndex: int32,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13633,7 +14537,7 @@ pub mod Steinberg {
                     name: *mut String128,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13649,7 +14553,7 @@ pub mod Steinberg {
                     this: *mut IUnitInfo,
                 ) -> UnitID
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13662,7 +14566,7 @@ pub mod Steinberg {
                     unitId: UnitID,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13680,7 +14584,7 @@ pub mod Steinberg {
                     unitId: *mut UnitID,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13700,7 +14604,7 @@ pub mod Steinberg {
                     data: *mut IBStream,
                 ) -> tresult
                 where
-                    C: IUnitInfoTrait + ::com_scrape_types::Class,
+                    C: IUnitInfoImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13730,7 +14634,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IUnitInfo
         where
-            C: IUnitInfoTrait + ::com_scrape_types::Class,
+            C: IUnitInfoImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IUnitInfo {
@@ -13812,6 +14716,18 @@ pub mod Steinberg {
                 memberEndChannel: int32,
             ) -> tresult;
         }
+        pub trait IVst3WrapperMPESupportImpl {
+            fn enableMPEInputProcessing(
+                &self,
+                state: TBool,
+            ) -> tresult;
+            fn setMPEInputDeviceSettings(
+                &self,
+                masterChannel: int32,
+                memberBeginChannel: int32,
+                memberEndChannel: int32,
+            ) -> tresult;
+        }
         impl<P> IVst3WrapperMPESupportTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -13847,7 +14763,7 @@ pub mod Steinberg {
         impl IVst3WrapperMPESupport {
             const fn make_vtbl<C, W, const OFFSET: isize>() -> IVst3WrapperMPESupportVtbl
             where
-                C: IVst3WrapperMPESupportTrait + ::com_scrape_types::Class,
+                C: IVst3WrapperMPESupportImpl + ::com_scrape_types::Class,
                 W: ::com_scrape_types::Wrapper<C>,
             {
                 unsafe extern "system" fn enableMPEInputProcessing<C, W, const OFFSET: isize>(
@@ -13855,7 +14771,7 @@ pub mod Steinberg {
                     state: TBool,
                 ) -> tresult
                 where
-                    C: IVst3WrapperMPESupportTrait + ::com_scrape_types::Class,
+                    C: IVst3WrapperMPESupportImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13871,7 +14787,7 @@ pub mod Steinberg {
                     memberEndChannel: int32,
                 ) -> tresult
                 where
-                    C: IVst3WrapperMPESupportTrait + ::com_scrape_types::Class,
+                    C: IVst3WrapperMPESupportImpl + ::com_scrape_types::Class,
                     W: ::com_scrape_types::Wrapper<C>,
                 {
                     let header_ptr = (this as *mut u8).offset(-OFFSET) as *mut ::com_scrape_types::Header<C>;
@@ -13891,7 +14807,7 @@ pub mod Steinberg {
         }
         unsafe impl<C, W, const OFFSET: isize> ::com_scrape_types::Construct<C, W, OFFSET> for IVst3WrapperMPESupport
         where
-            C: IVst3WrapperMPESupportTrait + ::com_scrape_types::Class,
+            C: IVst3WrapperMPESupportImpl + ::com_scrape_types::Class,
             W: ::com_scrape_types::Wrapper<C>,
         {
             const OBJ: Self = IVst3WrapperMPESupport {
@@ -13945,6 +14861,7 @@ pub mod Steinberg {
                 stream: *mut IBStream,
             ) -> tresult;
         }
+        pub use self::IXmlRepresentationControllerTrait as IXmlRepresentationControllerImpl;
         impl<P> IXmlRepresentationControllerTrait for P
         where
             P: ::com_scrape_types::SmartPtr,
@@ -14636,6 +15553,7 @@ pub mod Steinberg {
                     list: *mut IAttributeList,
                 ) -> tresult;
             }
+            pub use self::IInfoListenerTrait as IInfoListenerImpl;
             impl<P> IInfoListenerTrait for P
             where
                 P: ::com_scrape_types::SmartPtr,
